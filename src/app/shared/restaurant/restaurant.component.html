@@ -1,0 +1,373 @@
+<div class="mx-3 mt-6">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="fw-bold fs-18 mb-0 ms-1">Restaurant</h2>
+    <button class="btn btn-primary btn-sm d-flex align-items-center gap-1 px-3 rounded-2" (click)="openAddModal()">
+      <i class="ri-add-line fs-14"></i>
+      <span class="fs-12">Add Restaurant</span>
+    </button>
+
+  </div>
+
+  <!-- Add restaurant -->
+  <div class="modal fade" id="addLocationModal" tabindex="-1" data-bs-backdrop="static"
+    aria-labelledby="addLocationModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content position-relative p-2">
+        <div class="modal-header border-bottom-0 mt-2">
+          <button type="button" class="btn-close fs-9 position-absolute end-0 me-3" data-bs-dismiss="modal"
+            aria-label="Close"></button>
+        </div>
+        <h2 class="modal-title fw-bold fs-16 text-black text-center w-100 mb-3" id="addLocationModalLabel">Add
+          Restaurant
+        </h2>
+
+        <form [formGroup]="restaurantForm" (ngSubmit)="onSubmit()">
+          <div class="modal-body position-relative mb-2">
+            <div class="position-relative">
+              <img [src]="previewBcg || 'images/location-dish.jpg'"
+                class="card-img-top object-fit-cover rounded-3 w-100" height="180" alt="Background Image" />
+              <div class="position-absolute top-0 end-0 p-2 z-3">
+                <input type="file" hidden id="bcgInput" (change)="onFileSelect($event, 'restaurant_bcg_img')" />
+                <label for="bcgInput" class="cursor-pointer">
+                  <i class="ri-edit-line text-dark bg-secondary p-1 rounded-circle fs-5"></i>
+                </label>
+              </div>
+              <div class="position-absolute top-100 start-50 translate-middle mt-n5 text-center mb-7">
+                <div class="d-inline-block position-relative">
+                  <img [src]="previewLogo || 'images/restaurent-small.webp'"
+                    class="rounded-circle border-secondary shadow-lg bg-white" width="120" height="120"
+                    alt="Logo Image" />
+                  <div class="position-absolute edit-icon">
+                    <input type="file" hidden id="logoInput" (change)="onFileSelect($event, 'restaurant_logo')" />
+                    <label for="logoInput">
+                      <i class="ri-edit-line cursor-pointer bg-white text-dark p-1 rounded-circle fs-6 border"></i>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mx-3" style="margin-top: 6rem;">
+              <div class="row mb-5">
+                <div class="col-6 position-relative">
+                  <input id="Name" type="text" formControlName="name"
+                    class="form-control fs-12 p-2 rounded-2 shadow-none custom-input" placeholder=" "
+                    autocomplete="off" />
+                  <label for="Name" class="custom-label position-absolute bg-white ms-2 fs-12 text-muted">
+                    Restaurant Name
+                  </label>
+                </div>
+                <div class="col-6 position-relative">
+                  <input id="phone" type="tel" formControlName="phone"
+                    class="form-control fs-12 p-2 rounded-2 shadow-none custom-input" placeholder=" "
+                    autocomplete="off" />
+                  <label for="phone" class="custom-label position-absolute ms-2 fs-12 bg-white text-muted">
+                    Phone Number
+                  </label>
+                </div>
+              </div>
+
+              <div class="position-relative mb-5">
+                <input id="email" type="email" formControlName="address"
+                  class="form-control fs-12 p-2 custom-input rounded-2 shadow-none" placeholder=" "
+                  autocomplete="off" />
+                <label for="email" class="custom-label position-absolute ms-2 fs-12 bg-white text-muted">
+                  Enter Address
+                </label>
+              </div>
+
+              <div class="row mb-5">
+                <div class="col-4 position-relative">
+                  <input id="city" type="text" formControlName="city"
+                    class="form-control fs-12 p-2 rounded-2 shadow-none custom-input" placeholder=" "
+                    autocomplete="off" />
+                  <label for="city" class="custom-label position-absolute bg-white ms-2 fs-12 text-muted">
+                    City
+                  </label>
+                </div>
+                <div class="col-4 position-relative">
+                  <input id="State" type="text" formControlName="state"
+                    class="form-control fs-12 p-2 rounded-2 shadow-none custom-input" placeholder=" "
+                    autocomplete="off" />
+                  <label for="State" class="custom-label position-absolute ms-2 fs-12 bg-white text-muted">
+                    State
+                  </label>
+                </div>
+                <div class="col-4 position-relative">
+                  <input id="zip" type="text" formControlName="zip"
+                    class="form-control fs-12 p-2 rounded-2 shadow-none custom-input" placeholder=" "
+                    autocomplete="off" />
+                  <label for="zip" class="custom-label position-absolute ms-2 fs-12 bg-white text-muted">
+                    Zip Code
+                  </label>
+                </div>
+              </div>
+
+              <div class="position-relative mb-4">
+                <div class="map w-100 rounded-3 overflow-hidden">
+                  <iframe class="w-100 h-100 border-0 rounded-3"
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3313.531297573753!2d-80.84214568479103!3d35.22708638029596!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8856a02dfc7e8309%3A0x4c4f30bc178c14e5!2sCharlotte%2C%20NC%2C%20USA!5e0!3m2!1sen!2s!4v1622820921402!5m2!1sen!2s"
+                    allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <div class="modal-footer border-top-0 gap-1">
+            <button type="button" class="btn btn-secondary btn-sm rounded-2 text-muted px-3"
+              data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-primary rounded-2 btn-sm px-4">Save</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- image cards -->
+  <div class="row mt-4 gap-3 gap-md-0 g-3 mb-4">
+    <div class="col-12 col-sm-6 col-md-4 col-lg-3" *ngFor="let card of cards">
+      <div class="card h-100 shadow-sm position-relative rounded-3 overflow-hidden">
+
+        <div class="position-relative">
+          <img [src]="card.image" class="card-img-top object-fit-cover rounded-top-3 w-100 image-center" height="140rem"
+            alt="{{card.name}}" />
+
+          <div class="position-absolute top-0 start-0 w-100 h-100 bg-black bg-opacity-10"></div>
+
+          <div class="position-absolute top-0 end-0 p-2">
+            <div class="dropdown">
+              <button class="btn btn-sm p-0 bg-transparent border-0 text-white" type="button" data-bs-toggle="dropdown"
+                aria-expanded="false" id="dropdownMenuBtn">
+                <i
+                  class="ri-more-2-line fs-5 cursor-pointer d-flex justify-content-center rounded-circle bg-white text-primary icon-modal"></i>
+              </button>
+              <ul class="dropdown-menu dropdown-menu-start text-center custom-dropdown rounded-2 m-4 p-0"
+                aria-labelledby="dropdownMenuBtn">
+                <li>
+                  <a class="dropdown-item d-flex align-items-center gap-2 text-muted fs-13 py-2 px-3 custom-dropdown-item"
+                    href="javascript:void(0)" (click)="openViewModal(card)">
+                    <i class="ri-eye-line"></i> View
+                  </a>
+
+                </li>
+                <li>
+                  <a class="dropdown-item d-flex align-items-center gap-2 text-muted fs-13 py-2 px-3 custom-dropdown-item"
+                    href="javascript:void(0)" (click)="openEditModal(card)">
+                    <i class="ri-edit-line"></i> Edit
+                  </a>
+                </li>
+
+
+                <li>
+                  <a href="javascript:void(0)"
+                    class="dropdown-item d-flex align-items-center gap-2 text-muted fs-13 py-2 px-3 custom-dropdown-item"
+                    (click)="openDeleteModal(card)">
+                    <i class="ri-delete-bin-line"></i> Delete
+                  </a>
+                </li>
+
+              </ul>
+            </div>
+          </div>
+
+          <div class="position-absolute top-100 start-50 translate-middle z-2">
+            <img [src]="card.logo || 'images/restaurent-small.webp'" class="rounded-circle object-fit-cover" width="60"
+              height="60" alt="{{card.name}}" />
+          </div>
+        </div>
+
+        <div class="card-body mt-4">
+          <h2 class="fw-bold fs-13 text-black mb-2">{{ card.name }}</h2>
+          <p class="text-muted fs-12 mb-1">
+            <i class="ri-map-pin-line me-1"></i>{{ card.location }}
+          </p>
+          <p class="text-muted fs-12 mb-0">
+            <i class="ri-phone-line me-1"></i>{{ card.phone }}
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- view restaurant -->
+  <div class="modal fade" id="viewModal" tabindex="-1" data-bs-backdrop="static" aria-labelledby="viewModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content position-relative p-2">
+        <div class="modal-header border-bottom-0 mt-2">
+          <button type="button" class="btn-close fs-9 position-absolute end-0 me-3" data-bs-dismiss="modal"
+            aria-label="Close"></button>
+        </div>
+        <h2 class="modal-title fw-bold fs-16 text-black text-center w-100 mb-3" id="viewModalLabel">
+          View Restaurant
+        </h2>
+        <div *ngIf="selectedCard">
+          <div class="modal-body position-relative mb-2">
+            <img [src]="selectedCard.image || 'images/restuarent.webp'"
+              class="card-img-top object-fit-cover rounded-3 w-100 image-center" height="200"
+              alt="{{selectedCard.name}}" />
+            <div class="position-relative">
+              <div class="position-absolute top-50 start-50 translate-middle z-2">
+                <img [src]="selectedCard.logo || 'images/restaurent-small.webp'" class="rounded-circle object-fit-cover"
+                  width="90" height="90" alt="{{selectedCard.name}}" />
+              </div>
+            </div>
+          </div>
+          <div class="mx-3 mt-5 fs-14" *ngIf="selectedCard">
+            <p><b>Name: </b> <span>{{ selectedCard.name }}</span></p>
+            <p><b>Phone: </b> <span>{{ selectedCard.phone }}</span></p>
+            <p><b>City: </b> <span>{{ selectedCard.city }}</span></p>
+            <p><b>State: </b> <span>{{ selectedCard.state }}</span></p>
+            <p><b>Zip Code: </b> <span>{{ selectedCard.zipCode }}</span></p>
+            <p><b>Address: </b> <span>{{ selectedCard.address }}</span></p>
+          </div>
+          <div class="w-100 mt-3 mb-4 map">
+            <div class="position-relative mb-4">
+              <div class="map w-100 rounded-3 overflow-hidden" style="height: 200px;">
+                <iframe class="w-100 h-100 border-0 rounded-3"
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3313.531297573753!2d-80.84214568479103!3d35.22708638029596!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8856a02dfc7e8309%3A0x4c4f30bc178c14e5!2sCharlotte%2C%20NC%2C%20USA!5e0!3m2!1sen!2s!4v1622820921402!5m2!1sen!2s"
+                  allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- edit restaurant -->
+  <div class="modal fade" id="editModal" tabindex="-1" data-bs-backdrop="static" aria-labelledby="editModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content position-relative p-2">
+        <div class="modal-header border-bottom-0 mt-2">
+          <button type="button" class="btn-close fs-9 position-absolute end-0 me-3" data-bs-dismiss="modal"
+            aria-label="Close"></button>
+        </div>
+        <h2 class="modal-title fw-bold fs-16 text-black text-center w-100 mb-3" id="editModalLabel">
+          Edit Restaurant
+        </h2>
+
+        <form [formGroup]="restaurantForm" (ngSubmit)="onEditSubmit()">
+          <div class="modal-body position-relative mb-2">
+            <div class="position-relative">
+              <!-- || 'assets/default-bcg.jpg' -->
+              <img [src]="previewBcg" class="card-img-top object-fit-cover rounded-3 w-100" height="180"
+                alt="Background" />
+              <div class="position-absolute top-0 end-0 p-2 z-3">
+                <input type="file" hidden id="editBcgInput" (change)="onFileSelect($event, 'restaurant_bcg_img')" />
+                <label for="editBcgInput" class="cursor-pointer">
+                  <i class="ri-edit-line bg-white p-1 rounded-circle fs-5"></i>
+                </label>
+              </div>
+              <div class="position-absolute top-100 start-50 translate-middle mt-n5 text-center">
+                <div class="d-inline-block position-relative">
+                  <img [src]="previewLogo || 'assets/default-logo.png'"
+                    class="rounded-circle border-secondary shadow-lg bg-white" width="120" height="120" alt="Logo" />
+                  <div class="position-absolute edit-icon">
+                    <input type="file" hidden id="editLogoInput" (change)="onFileSelect($event, 'restaurant_logo')" />
+                    <label for="editLogoInput">
+                      <i class="ri-edit-line cursor-pointer bg-white text-dark p-1 rounded-circle fs-6 border"></i>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="" style="margin-top: 6rem;">
+              <div class="row mb-5">
+                <div class="col-6 position-relative">
+                  <input id="name" type="text" formControlName="name"
+                    class="form-control fs-12 p-2 rounded-2 shadow-none custom-input" placeholder=" "
+                    autocomplete="off" />
+                  <label for="name" class="custom-label position-absolute bg-white ms-2 fs-12 text-muted">
+                    Restaurant Name
+                  </label>
+                </div>
+                <div class="col-6 position-relative">
+                  <input id="number" type="text" formControlName="phone"
+                    class="form-control fs-12 p-2 rounded-2 shadow-none custom-input" placeholder=" "
+                    autocomplete="off" />
+                  <label for="number" class="custom-label position-absolute ms-2 fs-12 bg-white text-muted">
+                    Phone Number
+                  </label>
+                </div>
+              </div>
+              <div class="position-relative mb-5">
+                <input id="address" type="text" formControlName="address"
+                  class="form-control fs-12 p-2 custom-input rounded-2 shadow-none" placeholder=" "
+                  autocomplete="off" />
+                <label for="address" class="custom-label position-absolute ms-2 fs-12 bg-white text-muted">
+                  Enter Address
+                </label>
+              </div>
+              <div class="row mb-5">
+                <div class="col-4 position-relative">
+                  <input id="city" type="text" formControlName="city"
+                    class="form-control fs-12 p-2 rounded-2 shadow-none custom-input" placeholder=" "
+                    autocomplete="off" />
+                  <label for="city" class="custom-label position-absolute bg-white ms-2 fs-12 text-muted">
+                    City
+                  </label>
+                </div>
+                <div class="col-4 position-relative">
+                  <input id="state" type="text" formControlName="state"
+                    class="form-control fs-12 p-2 rounded-2 shadow-none custom-input" placeholder=" "
+                    autocomplete="off" />
+                  <label for="state" class="custom-label position-absolute ms-2 fs-12 bg-white text-muted">
+                    State
+                  </label>
+                </div>
+                <div class="col-4 position-relative">
+                  <input id="zip" type="text" formControlName="zip"
+                    class="form-control fs-12 p-2 rounded-2 shadow-none custom-input" placeholder=" "
+                    autocomplete="off" />
+                  <label for="zip" class="custom-label position-absolute ms-2 fs-12 bg-white text-muted">
+                    Zip Code
+                  </label>
+                </div>
+              </div>
+              <div class="w-100 mt-3 mb-4 map">
+                <div class="position-relative mb-4">
+                  <div class="map w-100 rounded-3 overflow-hidden">
+                    <iframe class="w-100 h-100 border-0 rounded-3"
+                      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3313.531297573753!2d-80.84214568479103!3d35.22708638029596!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8856a02dfc7e8309%3A0x4c4f30bc178c14e5!2sCharlotte%2C%20NC%2C%20USA!5e0!3m2!1sen!2s!4v1622820921402!5m2!1sen!2s"
+                      allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer border-top-0">
+            <button type="button" class="btn btn-secondary btn-sm text-muted rounded-2 px-3"
+              data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-primary btn-sm rounded-2 px-4">Update</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation -->
+  <div class="modal fade" id="deleteRestaurantModal" tabindex="-1" data-bs-backdrop="static"
+    aria-labelledby="deleteRestaurantModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content text-center">
+        <div class="modal-body">
+          <div class="mb-2">
+            <i class="ri-error-warning-line text-primary fs-4"></i>
+          </div>
+          <p class="text-muted fs-16 mb-3">Are you sure to delete restaurant?</p>
+          <div class="d-flex justify-content-center gap-2">
+            <button type="button" class="btn btn-secondary text-muted fs-14 btn-sm px-3 rounded-2"
+              data-bs-dismiss="modal">No</button>
+            <button type="button" class="btn btn-primary btn-sm px-3 fs-14 rounded-2" (click)="confirmDelete()">
+              Yes
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>

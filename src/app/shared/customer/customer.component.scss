@@ -1,0 +1,35 @@
+.custom-table th,
+.custom-table td,
+.custom-table tr {
+  border: none !important;
+}
+.custom-table {
+  border-collapse: separate !important;
+  border-spacing: 0;
+  // padding-bottom: 12.6875rem;`
+}
+.custom-table tbody tr:first-child td::before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background-color: #fff;
+}
+.custom-table thead th {
+  background-color: #d24545;
+  color: #fff;
+}
+.custom-table tbody tr:hover td {
+  background-color: #f0f0f0 !important;
+  transition: background-color 0.3s ease;
+}
+.custom-table td,
+.custom-table th {
+  padding: 0.75rem 1rem;
+}
+.form-control:focus {
+  border-color: #dc3545 !important;
+  box-shadow: none;
+}

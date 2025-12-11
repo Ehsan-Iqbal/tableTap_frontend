@@ -1,0 +1,236 @@
+<div class="row mx-1 mt-6">
+    <div class="col-12">
+        <h2 class="fw-bold fs-19 mb-4 ps-2">Menu</h2>
+    </div>
+
+    <!-- serach -->
+    <div class="col-12">
+        <div class="input-group mb-5 position-sticky">
+            <input [(ngModel)]="searchTerm" type="text"
+                class="form-control rounded-start-pill text-muted form-control::placeholder fs-13 ps-4"
+                placeholder="Search here....">
+            <button class="btn btn-primary z-1 position-relative rounded-end-pill">
+                <i class="ri-search-line"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Category Header -->
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center bg-primary text-white rounded-5 py-09 mb-3">
+            <h6 class="mb-0 mx-3 fw-bold">Categories</h6>
+            <button class="btn bg-white mx-3 btn-sm rounded-circle" (click)="openModal('menuModal')">
+                <i class="ri-add-line fw-bold text-primary"></i>
+            </button>
+
+        </div>
+    </div>
+
+    <!-- Category Modal -->
+    <div class="modal fade" id="menuModal" tabindex="-1" data-bs-backdrop="static" aria-labelledby="menuModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content position-relative">
+                <div class="modal-header border-bottom-0 mt-2">
+                    <button type="button" class="btn-close fs-9 position-absolute end-0 me-3" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <h2 class="modal-title fw-bold fs-16 text-black text-center w-100 mb-3" id="menuModalLabel">Add Category
+                </h2>
+                <div class="modal-body position-relative mt-6 mb-3">
+                    <form #categoryForm="ngForm" (ngSubmit)="submitCategory(categoryForm)">
+                        <div class="position-relative mb-3 text-center">
+                            <div class="mb-2 position-relative d-inline-block">
+                                <img [src]="menuPreview" class="rounded-circle d-block mx-auto" width="110" height="110"
+                                    alt="Menu Image Preview" />
+                                <input type="file" id="menuImageInput" hidden (change)="onFileSelected($event)" />
+                                <label for="menuImageInput" class="position-absolute edit-icon">
+                                    <i
+                                        class="ri-edit-line cursor-pointer bg-secondary text-muted p-1 rounded-circle fs-6 borde"></i>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="row justify-content-center mb-6 mt-7">
+                            <div class="col-8 position-relative">
+                                <input id="Title" type="text"
+                                    class="form-control fs-12 rounded-2 shadow-none custom-input" placeholder=" "
+                                    name="title" ngModel required />
+                                <label for="Title"
+                                    class="custom-label position-absolute bg-white ms-2 fs-12 text-muted">Category
+                                    Title</label>
+                            </div>
+                        </div>
+                        <div class="row justify-content-center mb-4">
+                            <div class="col-8 d-flex justify-content-between">
+                                <button type="button" class="btn btn-secondary btn-sm text-muted rounded-2 px-3"
+                                    data-bs-dismiss="modal">Cancel</button>
+                                <button type="submit" class="btn btn-primary btn-sm rounded-2 px-4"
+                                    [disabled]="categoryForm.invalid">Save</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- categories cards -->
+    <div class="col-12 mb-2">
+        <div class="d-flex flex-nowrap overflow-x-auto hide-scrollbar gap-4 custom-scroll-row">
+            <div *ngFor="let cat of categories"
+                class="text-center flex-shrink-0 d-flex flex-column align-items-center justify-content-center w-auto custom-card">
+                <img [src]="cat.category_img ? authService.getapi() + cat.category_img : '' "
+                    class="rounded mb-2 object-fit-cover" alt="{{ cat.title }}" width="100" height="100" />
+                <div class="fw-bold">{{ cat.title }}</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Menu Header -->
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center bg-primary text-white rounded-5 py-09 mb-3">
+            <h6 class="mb-0 mx-3 fw-bold">Menu</h6>
+            <button class="btn bg-white mx-3 btn-sm rounded-circle" data-bs-toggle="modal" data-bs-target="#addModal">
+                <i class="ri-add-line fw-bold text-primary"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Add Menu Modal -->
+    <div class="modal fade" id="addModal" tabindex="-1" data-bs-backdrop="static" aria-labelledby="addModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content position-relative p-2">
+                <div class="modal-header border-bottom-0 mt-2">
+                    <button type="button" class="btn-close fs-9 position-absolute end-0 me-3" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <h2 class="modal-title fw-bold fs-16 text-black text-center w-100 mb-3" id="addModalLabel">
+                    Add Menu
+                </h2>
+                <div class="modal-body position-relative mt-6 mb-2">
+                    <div class="position-relative mb-3 text-center">
+                        <div class="position-relative d-inline-block">
+                            <img [src]="menuPreview" class="rounded-circle object-fit-cover" width="110" height="110"
+                                alt="menu" />
+                            <input type="file" (change)="onFileSelected($event)" hidden #menuImageInput />
+                            <div class="position-absolute edit-icon" (click)="menuImageInput.click()">
+                                <i
+                                    class="ri-edit-line cursor-pointer bg-secondary text-muted p-1 rounded-circle fs-6 border"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row mb-5 mt-7">
+                        <div class="col-6 position-relative">
+                            <input id="menuTitle" type="text"
+                                class="form-control fs-12 p-2 rounded-2 shadow-none custom-input"
+                                [(ngModel)]="menuTitle" name="menuTitle" placeholder=" " autocomplete="off" />
+                            <label for="menuTitle"
+                                class="custom-label position-absolute bg-white ms-2 fs-12 text-muted">Menu
+                                Title</label>
+                        </div>
+                        <div class="col-6 position-relative">
+                            <select class="form-control fs-12 p-2 rounded-2 shadow-none custom-input pe-5"
+                                [(ngModel)]="categoryId" name="categoryId">
+                                <option value="">Select Category</option>
+                                <option *ngFor="let cat of categories" [value]="cat._id">
+                                    {{ cat.title }}
+                                </option>
+                            </select>
+                            <label class="custom-label position-absolute ms-2 fs-12 bg-white text-muted">
+                                Select Category
+                            </label>
+                            <i
+                                class="ri-arrow-down-s-line position-absolute end-0 top-50 translate-middle-y me-3 text-muted"></i>
+                        </div>
+
+                    </div>
+                    <div class="row mb-5">
+                        <div class="col-6 position-relative">
+                            <input id="Price" type="number" min="1"
+                                class="form-control fs-12 p-2 rounded-2 shadow-none custom-input" [(ngModel)]="price"
+                                name="price" placeholder=" " autocomplete="off" />
+                            <label for="Price"
+                                class="custom-label position-absolute bg-white ms-2 fs-12 text-muted">Price</label>
+                        </div>
+                        <div class="col-6 position-relative">
+                            <input id="Sale Price" type="number" min="1"
+                                class="form-control fs-12 p-2 rounded-2 shadow-none custom-input"
+                                [(ngModel)]="salePrice" name="salePrice" placeholder=" " autocomplete="off" />
+                            <label for="Sale Price"
+                                class="custom-label position-absolute bg-white ms-2 fs-12 text-muted">Sale
+                                Price</label>
+                        </div>
+                    </div>
+                    <div *ngFor="let variant of variants; let i = index" class="d-flex align-items-center gap-3 mb-3">
+                        <input type="text" class="form-control fs-12 p-2 rounded-2 shadow-none"
+                            [(ngModel)]="variant.variant_title" [name]="'variant_title_' + i"
+                            placeholder="Variant Title" />
+                        <input type="number" min="1" class="form-control fs-12 p-2 rounded-2 shadow-none"
+                            [(ngModel)]="variant.variant_price" [name]="'variant_price_' + i" placeholder="Price" />
+                        <input type="number" min="1" class="form-control fs-12 p-2 rounded-2 shadow-none"
+                            [(ngModel)]="variant.variant_sale_price" [name]="'variant_sale_price_' + i"
+                            placeholder="Sale Price" />
+                        <button type="button" class="btn btn-sm rounded-2 shadow-sm bg-danger text-white"
+                            (click)="removeVariant(i)">
+                            <i class="ri-delete-bin-6-line fs-6"></i>
+                        </button>
+                    </div>
+                    <div class="text-end mb-4">
+                        <button type="button" class="btn btn-sm btn-primary" (click)="addVariant()">
+                            + Add Variant
+                        </button>
+                    </div>
+                    <div class="col-12 position-relative">
+                        <textarea id="Description" class="form-control fs-12 p-2 rounded-2 shadow-none custom-input"
+                            [(ngModel)]="description" name="description" placeholder=" " rows="4"
+                            autocomplete="off"></textarea>
+                        <label for="Description"
+                            class="custom-label position-absolute ms-2 fs-12 bg-white text-muted">Description</label>
+                    </div>
+                </div>
+
+                <div class="modal-footer border-top-0 mt-4">
+                    <button type="button" class="btn btn-secondary btn-sm text-muted rounded-2 px-3"
+                        data-bs-dismiss="modal">
+                        Cancel
+                    </button>
+                    <button type="button" class="btn btn-primary btn-sm rounded-2 px-4" (click)="submitMenu()">
+                        Save
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Menu cards -->
+    <div class="container mt-5 mb-2">
+        <div class="row gy-5 justify-content-start">
+            <div *ngFor="let item of filteredMenuItems" class="col-6 col-md-4 col-lg-2">
+                <div class="card text-center position-relative overflow-visible rounded-3">
+                    <img [src]="item?.menu_image ? authService.getapi() + item?.menu_image : ''"
+                        class="rounded-circle position-absolute top-0 start-50 translate-middle" alt="image" width="55"
+                        height="55" />
+                    <div class="mt-6">
+                        <h2 class="fw-bold fs-16">{{ item.menu_title }}</h2>
+                        <div class="d-flex justify-content-center mb-2">
+                            <div class="bg-secondary text-muted px-2 py-1 fs-10 rounded-3">
+                                <span>Fast Food</span>
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-center align-items-center text-muted gap-2 fs-11  mb-2">
+                            <del *ngIf="item.sale_price">{{ item.price }}</del>
+                            <div class="small text-muted">
+                                {{ item.sale_price || item.price }}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+</div>

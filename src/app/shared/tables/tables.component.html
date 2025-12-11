@@ -1,0 +1,272 @@
+<div class="px-3 mt-6">
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+        <h5 class="fw-bold mb-0 ms-1">Tables</h5>
+        <div class="d-flex align-items-center gap-2 flex-wrap">
+            <!-- <div class="btn-group">
+                <button class="btn btn-outline-danger btn-sm d-flex align-items-center gap-1" type="button"
+                    [innerHTML]="(selectedFloor || 'Select Floor') + ' <i class=&quot;ri-arrow-drop-down-line fs-5 lh-1&quot;></i>'"
+                    data-bs-toggle="dropdown" aria-expanded="false">
+                </button>
+                <ul class="dropdown-menu dropdown-menu-start text-center custom-dropdown rounded-2 m-2 p-0">
+                    <li>
+                        <a class="dropdown-item fs-13 text-center" href="#"
+                            (click)="selectFloor('Ground Floor', $event)">Ground Floor</a>
+                    </li>
+                    <li>
+                        <a class="dropdown-item fs-13 text-center" href="#"
+                            (click)="selectFloor('First Floor', $event)">First Floor</a>
+                    </li>
+                </ul>
+            </div> -->
+
+            <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#addModal">
+                <i class="ri-add-line "></i> Add Table
+            </button>
+        </div>
+    </div>
+
+    <!-- Add table modal -->
+    <div class="modal fade" id="addModal" tabindex="-1" data-bs-backdrop="static" aria-labelledby="addModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content position-relative p-2">
+                <div class="modal-header border-bottom-0 mt-2">
+                    <button type="button" class="btn-close fs-9 position-absolute end-0 me-3" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <h2 class="modal-title fw-bold fs-16 text-black text-center w-100 mb-3" id="addModalLabel">
+                    Add Table
+                </h2>
+                <div class="mx-3 mb-3">
+                    <div class="row mb-5 mt-7">
+                        <div class="col-6 position-relative">
+                            <input type="text" id="title"
+                                class="form-control fs-12 p-2 rounded-2 shadow-none custom-input" placeholder=" "
+                                [(ngModel)]="title" name="title" />
+                            <label for="title" class="custom-label position-absolute bg-white ms-2 fs-12 text-muted">
+                                Title
+                            </label>
+                        </div>
+                        <div class="col-6 position-relative">
+                            <input type="number" id="number" min="1"
+                                class="form-control fs-12 p-2 rounded-2 shadow-none custom-input" placeholder=""
+                                [(ngModel)]="capacity" name="capacity" />
+
+                            <label for="number" class="custom-label position-absolute ms-2 fs-12 bg-white text-muted">
+                                Capacity
+                            </label>
+                        </div>
+                    </div>
+                    <div class="col-12 mb-5 position-relative">
+                        <select class="form-control fs-12 p-2 rounded-2 shadow-none custom-input"
+                            [(ngModel)]="selectedWaiterId" [ngClass]="{'has-value': selectedWaiterId}">
+                            <option class="text-muted" value="" disabled selected>Select a staff</option>
+                            <option *ngFor="let waiter of waiters" [value]="waiter._id" class="dropdown-item">
+                                {{ waiter.first_name }} {{ waiter.last_name }}
+                            </option>
+                        </select>
+                        <label class="custom-label position-absolute ms-2 fs-12 bg-white text-muted">
+                            Staff
+                        </label>
+                        <i class="ri-arrow-down-s-line position-absolute text-muted icon">
+                        </i>
+                    </div>
+
+                    <div class="col-12 position-relative">
+                        <textarea id="Description" class="form-control fs-12 p-2 rounded-2 shadow-none custom-input"
+                            placeholder=" " rows="4" [(ngModel)]="description" name="description"></textarea>
+                        <label for="Description" class="custom-label position-absolute ms-2 fs-12 bg-white text-muted">
+                            Description
+                        </label>
+                    </div>
+                </div>
+                <div class="modal-footer border-top-0 gap-1">
+                    <button type="button" class="btn btn-secondary btn-sm rounded-2 text-muted px-3"
+                        data-bs-dismiss="modal">
+                        Cancel
+                    </button>
+                    <button type="button" class="btn btn-primary rounded-2 btn-sm px-4" (click)="saveTable()">
+                        Save
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Table Area -->
+    <div class="border rounded-4 p-3 p-md-4">
+        <div class="d-flex flex-wrap justify-content-start gap-4 gap-md-5 bottom-space">
+            <div class="row g-3 w-100">
+                <div class="col-md-3" *ngFor="let table of tables">
+                    <div class="d-flex flex-column align-items-center gap-1">
+                        <div>
+                            <div class="bg-secondary rounded-pill chair-h chair-h-108"></div>
+                        </div>
+                        <div class="d-flex align-items-center gap-1">
+                            <div class="d-flex flex-column">
+                                <div class="bg-secondary rounded-pill chair-v chair-v-90"></div>
+                            </div>
+                            <div class="bg-secondary text-center table-box table-box-sm rounded-3 
+                     d-flex flex-column justify-content-center align-items-center 
+                     fs-12 fw-semibold position-relative">
+                                <div class="position-absolute top-0 end-0">
+                                    <div class="dropdown">
+                                        <button class="btn btn-sm p-0 bg-transparent border-0" type="button"
+                                            data-bs-toggle="dropdown" aria-expanded="false" id="dropdownMenuBtn">
+                                            <i class="ri-more-2-line fs-6 cursor-pointer"></i>
+                                        </button>
+                                        <ul class="dropdown-menu dropdown-menu-start text-center custom-dropdown rounded-2 m-2 p-0"
+                                            aria-labelledby="dropdownMenuBtn">
+                                            <a class="dropdown-item d-flex align-items-center gap-2 text-muted fs-13 py-2 px-3 custom-dropdown-item"
+                                                href="javascript:void(0)" (click)="openViewModal(table)">
+                                                <i class="ri-eye-line"></i> View
+                                            </a>
+                                            <li>
+                                                <a href="javascript:void(0)"
+                                                    class="dropdown-item d-flex align-items-center gap-2 text-muted fs-13 py-2 px-3 custom-dropdown-item"
+                                                    (click)="openEditModal(table)">
+                                                    <i class="ri-edit-line"></i> Edit
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a href="#"
+                                                    class="dropdown-item d-flex align-items-center gap-2 text-muted fs-13 py-2 px-3 custom-dropdown-item"
+                                                    data-bs-toggle="modal" data-bs-target="#deleteRestaurantModal"
+                                                    (click)="setTableToDelete(table._id, table.title)">
+                                                    <i class="ri-delete-bin-line"></i> Delete
+                                                </a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                {{ table.title }} <br />
+                                <p class="fw-bold fs-11 mb-0">
+                                    {{ table.staff?.first_name }} {{ table.staff?.last_name }}
+                                </p>
+                            </div>
+                            <div class="d-flex flex-column">
+                                <div class="bg-secondary rounded-pill chair-v chair-v-90"></div>
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-center gap-1">
+                            <div class="bg-secondary rounded-pill chair-h chair-h-108"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- view modal  -->
+    <div class="modal fade" id="viewModal" tabindex="-1" data-bs-backdrop="static" aria-labelledby="viewModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content position-relative p-2">
+                <div class="modal-header border-bottom-0 mt-2">
+                    <button type="button" class="btn-close fs-9 position-absolute end-0 me-3" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <h2 class="modal-title fw-bold fs-16 text-center w-100 mb-5" id="viewModalLabel">
+                    Table Details
+                </h2>
+                <div class="d-flex justify-content-center align-items-center mb-5">
+                    <div class="position-relative d-inline-block qr-code">
+                        <div class="position-absolute top-50 start-50 translate-middle">
+                            <!-- <qrcode [qrdata]="qrValue" [width]="200" [errorCorrectionLevel]="'M'">
+                            </qrcode> -->
+                            <qrcode *ngIf="qrValue" [qrdata]="qrValue" [width]="200" [errorCorrectionLevel]="'M'">
+                            </qrcode>
+                        </div>
+                        <img src="images/QR-border.svg" alt="QR Border"
+                            class="position-absolute top-0 start-0 w-100 h-100">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- edit modal -->
+    <div class="modal fade" id="editModal" tabindex="-1" data-bs-backdrop="static">
+        <div class="modal-dialog">
+            <div class="modal-content position-relative p-2">
+                <div class="modal-header border-bottom-0 mt-2">
+                    <button type="button" class="btn-close fs-12 position-absolute end-0 me-3"
+                        data-bs-dismiss="modal"></button>
+                </div>
+
+                <h2 class="modal-title fw-bold fs-16 text-center w-100 mb-3">Edit Table</h2>
+
+                <div class="mx-3 mb-3">
+                    <div class="row mb-5 mt-5">
+                        <div class="col-6 position-relative">
+                            <input id="Title" type="text" [(ngModel)]="editTitle" name="editTitle"
+                                class="form-control shadow-none fs-12 text-muted" placeholder=" " />
+                            <label for="Title"
+                                class="custom-label position-absolute bg-white ms-2 fs-12 text-muted">Title</label>
+                        </div>
+                        <div class="col-6 position-relative">
+                            <input id="Capacity" type="number" min="1" [(ngModel)]="editCapacity" name="editCapacity"
+                                class="form-control shadow-none fs-12 text-muted" placeholder=" " />
+                            <label for="Capacity"
+                                class="custom-label position-absolute ms-2 fs-12 bg-white text-muted">Capacity</label>
+                        </div>
+                    </div>
+                    <div class="col-12 mb-5 position-relative">
+                        <select [(ngModel)]="editWaiterId" name="editWaiterId"
+                            class="form-control shadow-none fs-12 text-muted">
+                            <option value="" disabled>Select Staff</option>
+                            <option *ngFor="let waiter of waiters" [value]="waiter._id">
+                                {{ waiter.first_name }} {{ waiter.last_name }}
+                            </option>
+                        </select>
+                        <label class="custom-label position-absolute ms-2 fs-12 bg-white text-muted">Staff</label>
+                        <i class="ri-arrow-down-s-line position-absolute text-muted icon">
+                        </i>
+                    </div>
+
+                    <div class="col-12 position-relative">
+                        <textarea id="Description" [(ngModel)]="editDescription" name="editDescription"
+                            class="form-control shadow-none fs-12 text-muted" rows="4"></textarea>
+                        <label for="Description" class="custom-label position-absolute ms-2 fs-12 bg-white text-muted">
+                            Description </label>
+                    </div>
+                </div>
+                <div class="modal-footer border-top-0 gap-1">
+                    <button type="button" class="btn btn-secondary btn-sm rounded-2 text-muted px-3"
+                        data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary rounded-2 btn-sm px-4" (click)="updateTable()">
+                        Save
+                    </button>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- delete modal -->
+    <div class="modal fade" id="deleteRestaurantModal" tabindex="-1" data-bs-backdrop="static"
+        aria-labelledby="deleteRestaurantModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content text-center">
+                <div class="modal-body">
+                    <div class="mb-2">
+                        <i class="ri-error-warning-line text-primary fs-4"></i>
+                    </div>
+                    <p class="text-muted fs-16 mb-3">
+                        Are you sure you want to delete <b>{{ tableToDeleteTitle }}</b>?
+                    </p>
+                    <div class="d-flex justify-content-center gap-2">
+                        <button type="button" class="btn btn-secondary text-muted fs-14 btn-sm px-3 rounded-2"
+                            data-bs-dismiss="modal">
+                            No
+                        </button>
+                        <button type="button" class="btn btn-primary btn-sm px-3 fs-14 rounded-2"
+                            (click)="deleteTable()">
+                            Yes
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

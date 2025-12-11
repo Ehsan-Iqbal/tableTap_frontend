@@ -1,0 +1,11 @@
+.navbar {
+  top: 0.75rem;
+}
+.card{
+  width: 100%;
+}
+@media (max-width: 425px) {
+  .navbar {
+    margin-left: 15px;
+  }
+}

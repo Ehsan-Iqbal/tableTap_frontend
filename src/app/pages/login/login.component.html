@@ -1,0 +1,88 @@
+<div class="container-fluid min-vh-100 d-flex justify-content-center align-items-center">
+  <div class="row w-100 shadow rounded-4 overflow-hidden flex-md-row flex-column-reverse responsive-container">
+    <div class="col-12 col-md-6 px-3 bg-secondary d-flex flex-column justify-content-center h-100">
+      <h5 class="fw-semibold mb-1 fs-17 text-center mt-1">Welcome</h5>
+      <p class="mb-3 text-center fw-normal fs-14">Welcome back, please enter your details</p>
+      <div class="mb-7">
+        <div class="border rounded-2 border-primary">
+          <div class="btn-group w-100 gap-1 p-6" role="group">
+            <button type="button" class="btn btn-sm fw-semibold fs-14 border-0 rounded-2"
+              [ngClass]="activeTab === 'login' ? 'btn-primary text-white' : 'btn-outline-primary'"
+              (click)="navigateTo('login')">
+              Login
+            </button>
+            <button type="button" class="btn btn-sm fw-semibold fs-14 border-0 rounded-2"
+              [ngClass]="activeTab === 'register' ? 'btn-primary text-white' : 'btn-outline-danger'"
+              (click)="navigateTo('register')">
+              Register
+            </button>
+          </div>
+        </div>
+      </div>
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+
+        <div class="position-relative mb-4">
+          <input type="email" id="email" formControlName="email"
+            class="form-control fs-12 py-3 custom-input text-muted rounded-2 bg-secondary shadow-none" placeholder=" "
+            autocomplete="off" />
+
+          <label for="email" class="custom-label position-absolute ms-2 fs-12 bg-secondary text-muted">
+            Enter your Email
+          </label>
+
+          <div class="text-primary fs-11 mt-1"
+            *ngIf="loginForm.get('email')?.touched && loginForm.get('email')?.invalid">
+            <div *ngIf="loginForm.get('email')?.errors?.['required']">
+              Email is required
+            </div>
+            <div *ngIf="loginForm.get('email')?.errors?.['email'] || loginForm.get('email')?.errors?.['pattern']">
+              Please enter valid email
+            </div>
+          </div>
+        </div>
+
+        <div class="position-relative mb-1">
+          <input [type]="showPassword ? 'text' : 'password'" id="password" formControlName="password"
+            class="form-control fs-12 py-3 custom-input text-muted rounded-2 bg-secondary shadow-none pe-5"
+            placeholder=" " autocomplete="off" />
+
+          <label for="password" class="custom-label position-absolute ms-2 fs-12 bg-secondary text-muted">
+            Enter Password
+          </label>
+
+          <i [ngClass]="showPassword ? 'ri-eye-line' : 'ri-eye-off-line'"
+            class="position-absolute end-0 top-50 text-muted translate-middle-y me-2 cursor-pointer"
+            (click)="togglePassword()">
+          </i>
+
+          <div class="text-primary fs-11 mt-1"
+            *ngIf="loginForm.get('password')?.touched && loginForm.get('password')?.invalid">
+            <div *ngIf="loginForm.get('password')?.errors?.['required']">Password is required</div>
+          </div>
+        </div>
+
+        <div class="d-flex justify-content-end mb-4">
+          <a [routerLink]="'/forget'" class="text-primary text-decoration-none hover-underline fs-12">
+            Forget password?
+          </a>
+        </div>
+        <button type="submit" class="btn btn-primary rounded-2 text-white w-100 fw-semibold fs-14 mb-2"
+          [disabled]="loading || loginForm.invalid">
+
+          <ng-container *ngIf="!loading; else loadingTemplate">
+            Login
+          </ng-container>
+
+          <ng-template #loadingTemplate>
+            <span class="spinner-border spinner-border-sm me-2"></span>
+          </ng-template>
+        </button>
+
+      </form>
+    </div>
+    <div class="col-12 col-md-6 p-0 d-flex align-items-center justify-content-center image-top-margin">
+      <img src="images/Rectangle 2817.png" class="img-fluid w-100 h-100 object-fit-cover custom-image"
+        alt="login image" />
+    </div>
+  </div>
+</div>

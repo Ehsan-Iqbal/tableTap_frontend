@@ -1,0 +1,126 @@
+<div class="bg-white m-0 p-0">
+  <div class="container-fluid min-vh-100 d-flex justify-content-center align-items-center">
+    <div class="row w-100 shadow rounded-4 overflow-hidden flex-md-row flex-column-reverse responsive-container">
+      <div class="col-12 col-md-6 px-3 bg-secondary d-flex flex-column justify-content-center h-100">
+        <h5 class="fw-semibold fs-17 mb-1 text-center">Welcome</h5>
+        <p class="mb-3 text-center fw-normal fs-14">Welcome back, please enter your details</p>
+        <div class="mb-5">
+          <div class="border rounded-2 border-danger">
+            <div class="btn-group w-100 gap-1 p-6" role="group">
+              <button type="button" class="btn btn-sm fw-semibold fs-14 border-0 rounded-2" [ngClass]="{
+                  'btn-primary text-white': activeTab === 'login',
+                  'btn-outline-danger': activeTab !== 'login'
+                }" (click)="navigateTo('login')">
+                Login
+              </button>
+              <button type="button" class="btn btn-sm fw-semibold fs-14 border-0 rounded-2" [ngClass]="{
+                  'btn-primary text-white': activeTab === 'register',
+                  'btn-outline-danger': activeTab !== 'register'
+                }" (click)="navigateTo('register')">
+                Register
+              </button>
+            </div>
+          </div>
+        </div>
+        <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+
+          <div class="position-relative mb-4">
+            <input id="Firstname" type="text" formControlName="firstName"
+              class="form-control bg-secondary text-muted fs-12 py-3 custom-input rounded-2 shadow-none" placeholder=" "
+              autocomplete="off" />
+            <label for="Firstname" class="custom-label position-absolute fs-12 text-muted z-1 ms-1">First Name</label>
+            <div *ngIf="submitted && registerForm.get('firstName')?.invalid" class="text-danger fs-11">
+              First name is required.
+            </div>
+          </div>
+
+          <div class="position-relative mb-4">
+            <input id="Lastname" type="text" formControlName="lastName"
+              class="form-control bg-secondary text-muted fs-12 py-3 custom-input rounded-2 shadow-none" placeholder=" "
+              autocomplete="off" />
+            <label for="Lastname" class="custom-label position-absolute fs-12 text-muted z-1 ms-1">Last Name</label>
+            <div *ngIf="submitted && registerForm.get('lastName')?.invalid" class="text-danger fs-11">
+              Last name is required.
+            </div>
+          </div>
+
+          <div class="position-relative mb-4">
+            <input id="email" type="email" formControlName="email"
+              class="form-control bg-secondary text-muted fs-12 py-3 custom-input rounded-2 shadow-none" placeholder=" "
+              autocomplete="off" />
+            <label for="email" class="custom-label position-absolute fs-12 text-muted z-1 ms-1">
+              Enter your Email
+            </label>
+            <div *ngIf="registerForm.get('email')?.touched && registerForm.get('email')?.invalid"
+              class="text-danger fs-11 mt-1">
+              <div *ngIf="registerForm.get('email')?.errors?.['required']">
+                Email is required
+              </div>
+              <div
+                *ngIf="registerForm.get('email')?.errors?.['email'] || registerForm.get('email')?.errors?.['pattern']">
+                Please enter a valid email
+              </div>
+            </div>
+          </div>
+
+          <div class="position-relative mb-4">
+            <input id="Password" [type]="showPassword ? 'text' : 'password'" formControlName="password"
+              class="form-control bg-secondary text-muted fs-12 py-3 custom-input rounded-2 shadow-none pe-5"
+              placeholder=" " autocomplete="off" />
+            <label for="Password" class="custom-label position-absolute fs-12 text-muted z-1 ms-1">Enter
+              Password</label>
+            <i class="ri position-absolute text-muted cursor-pointer" [ngClass]="[
+        showPassword ? 'ri-eye-line' : 'ri-eye-off-line',
+        submitted && registerForm.get('password')?.invalid ? 'icon-top-35' : 'icon-top-50'
+      ]" (click)="togglePasswordVisibility('password')"
+              title="{{ showPassword ? 'Hide password' : 'Show password' }}"></i>
+            <div *ngIf="submitted && registerForm.get('password')?.errors" class="text-danger fs-11">
+              <span *ngIf="registerForm.get('password')?.errors?.['required']">Password is required.</span>
+              <span *ngIf="registerForm.get('password')?.errors?.['minlength']">Minimum 6 characters.</span>
+            </div>
+          </div>
+
+          <div class="position-relative mb-4">
+            <input id="ConfirmPassword" [type]="showConfirmPassword ? 'text' : 'password'"
+              formControlName="confirmPassword"
+              class="form-control bg-secondary text-muted fs-12 py-3 custom-input rounded-2 shadow-none pe-5"
+              placeholder=" " autocomplete="off" />
+            <label for="ConfirmPassword" class="custom-label position-absolute fs-12 text-muted z-1 ms-1">Confirm
+              Password</label>
+            <i class="ri position-absolute text-muted cursor-pointer" [ngClass]="[
+        showConfirmPassword ? 'ri-eye-line' : 'ri-eye-off-line',
+        submitted && (registerForm.get('confirmPassword')?.invalid || registerForm.errors?.['passwordMismatch']) 
+          ? 'icon-top-35' 
+          : 'icon-top-50'
+      ]" (click)="togglePasswordVisibility('confirmPassword')"
+              title="{{ showConfirmPassword ? 'Hide password' : 'Show password' }}"></i>
+            <div
+              *ngIf="submitted && (registerForm.get('confirmPassword')?.invalid || registerForm.errors?.['passwordMismatch'])"
+              class="text-danger fs-11">
+              <span *ngIf="registerForm.get('confirmPassword')?.errors?.['required']">Confirmation required </span>
+              <span *ngIf="registerForm.errors?.['passwordMismatch']">Passwords do not match.</span>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary rounded-2 text-white w-100 fw-semibold fs-14 mb-2"
+            [disabled]="loading || registerForm.invalid">
+
+            <ng-container *ngIf="!loading; else loadingTemplate">
+              Register
+            </ng-container>
+
+            <ng-template #loadingTemplate>
+              <span class="spinner-border spinner-border-sm me-2"></span>
+            </ng-template>
+          </button>
+
+        </form>
+
+      </div>
+      <div class="col-12 col-md-6 p-0 d-flex align-items-center justify-content-center bg-light image-top-margin">
+        <img src="images/Rectangle 2817.png" class="img-fluid w-100 h-100 object-fit-cover custom-image"
+          alt="register image" />
+      </div>
+    </div>
+  </div>
+</div>

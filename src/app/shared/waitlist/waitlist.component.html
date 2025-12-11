@@ -1,0 +1,249 @@
+<div class="px-3 mt-6">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="fw-bold fs-19 mb-0">Waitlist</h2>
+    <button class="btn btn-primary btn-sm d-flex align-items-center gap-1 px-3 rounded-2" data-bs-toggle="modal"
+      data-bs-target="#addLocationModal">
+      <i class="ri-add-line fs-14"></i>
+      <span class="fs-12">Add Waitlist</span>
+    </button>
+  </div>
+
+  <!-- Add waitlist modal -->
+  <div class="modal fade" id="addLocationModal" tabindex="-1" data-bs-backdrop="static"
+    aria-labelledby="addLocationModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content position-relative p-2">
+        <div class="modal-header border-bottom-0 mt-2">
+          <button type="button" class="btn-close fs-9 position-absolute end-0 me-3" data-bs-dismiss="modal"
+            aria-label="Close"></button>
+        </div>
+        <h2 class="modal-title fw-bold fs-16 text-black text-center w-100" id="addLocationModalLabel">
+          Add Waitlist
+        </h2>
+        <div class="modal-body position-relative mb-2"></div>
+        <div class="mx-3">
+          <div class="row mb-5 mt-4">
+            <div class="col-6 position-relative">
+              <input [(ngModel)]="newCustomer.first_name" id="text" type="text"
+                class="form-control fs-12 p-2 rounded-2 shadow-none custom-input" placeholder=" " autocomplete="off" />
+              <label for="text" class="custom-label position-absolute bg-white ms-2 fs-12 text-muted">First Name</label>
+            </div>
+            <div class="col-6 position-relative">
+              <input id="LastName" [(ngModel)]="newCustomer.last_name" type="text"
+                class="form-control fs-12 p-2 rounded-2 shadow-none custom-input" placeholder=" " autocomplete="off" />
+              <label for="LastName" class="custom-label position-absolute ms-2 fs-12 bg-white text-muted">Last
+                Name</label>
+            </div>
+          </div>
+          <div class="row mb-5">
+            <div class="col-6 position-relative">
+              <input [(ngModel)]="newCustomer.contact_info" id="tel" type="tel"
+                class="form-control fs-12 p-2 rounded-2 shadow-none custom-input" placeholder=" " autocomplete="off" />
+              <label for="tel" class="custom-label position-absolute bg-white ms-2 fs-12 text-muted">Phone
+                Number</label>
+            </div>
+            <div class="col-6 position-relative">
+              <input id="email" type="email" class="form-control fs-12 p-2 rounded-2 shadow-none custom-input"
+                placeholder=" " [(ngModel)]="newCustomer.email" name="email" required #emailCtrl="ngModel" />
+              <label for="email" class="custom-label position-absolute ms-2 fs-12 bg-white text-muted">
+                Email Address
+              </label>
+
+              <!-- Validation messages -->
+              <div class="text-danger fs-11" *ngIf="emailCtrl.touched && emailCtrl.errors?.['required']">
+                Email is required
+              </div>
+              <div class="text-danger fs-11"
+                *ngIf="emailCtrl.touched && !emailCtrl.errors?.['required'] && !validateEmail(newCustomer.email)">
+                Please enter a valid email
+              </div>
+            </div>
+
+          </div>
+          <div class="row mb-5">
+            <div class="col-6 position-relative">
+              <input [(ngModel)]="newCustomer.guests" id="guests" type="number" min="1"
+                class="form-control fs-12 p-2 rounded-2 shadow-none custom-input" placeholder=" " autocomplete="off" />
+              <label for="guests" class="custom-label position-absolute bg-white ms-2 fs-12 text-muted">Guests</label>
+            </div>
+            <div class="col-6 position-relative">
+              <input [(ngModel)]="newCustomer.notes" id="notes" type="text"
+                class="form-control fs-12 p-2 rounded-2 shadow-none custom-input" placeholder=" " autocomplete="off" />
+              <label for="notes" class="custom-label position-absolute ms-2 fs-12 bg-white text-muted">Notes
+                (optional)</label>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-12 position-relative">
+              <input [(ngModel)]="newCustomer.booking_date" type="date"
+                class="form-control fs-12 p-2 rounded-2 shadow-none custom-input" placeholder=" " autocomplete="off" />
+              <label class="custom-label position-absolute bg-white ms-2 fs-12 text-muted">Date</label>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer border-top-0 mt-7 gap-1">
+          <button type="button" class="btn btn-secondary btn-sm rounded-2 text-muted px-3"
+            data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-primary rounded-2 btn-sm px-4"
+            (click)="onSaveNewCustomer()">Save</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- search -->
+  <div class="col-12">
+    <div class="input-group mb-4 position-sticky">
+      <input type="text" class="form-control rounded-start-pill text-muted fs-13 ps-4" placeholder="Search here...."
+        [(ngModel)]="searchTerm" (input)="searchWaitlist()" />
+      <button class="btn btn-primary z-1 position-relative rounded-end-pill">
+        <i class="ri-search-line"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- waitlsit table -->
+  <div class="border border-secondary rounded-3">
+    <h2 class="fw-bold fs-15 py-2 mb-0 bg-primary text-white px-4 py-4 rounded-top-3">Waitlist</h2>
+    <div class="rounded-bottom shadow-sm p-3">
+      <div class="row gx-3 bottom-border">
+        <div class="col-6 col-sm-4 col-md-3 col-lg-2 custom-col-1-7" *ngFor="let customer of filteredWaitlist">
+          <div class="card rounded-3 px-1 py-1 border bordee">
+            <div class="p-2">
+              <div class="d-flex align-items-center justify-content-between w-100">
+                <h4 class="fw-bold fs-14 mb-0 text-truncate">
+                  {{ customer.first_name }} {{ customer.last_name }}
+                </h4>
+                <div class="dropdown ms-2">
+                  <button
+                    class="btn btn-sm p-0 bg-transparent border-0 d-flex align-items-center justify-content-center"
+                    type="button" data-bs-toggle="dropdown" aria-expanded="false" id="dropdownMenuBtn">
+                    <i class="ri-more-2-line fs-6 cursor-pointer"></i>
+                  </button>
+                  <ul class="dropdown-menu dropdown-menu-start text-center custom-dropdown rounded-2 m-2 p-0"
+                    aria-labelledby="dropdownMenuBtn">
+                    <li>
+                      <a class="dropdown-item text-muted fs-13 py-2 px-3 cursor-pointer custom-dropdown-item"
+                        (click)="openAssignTableModal(customer)" data-bs-toggle="modal" data-bs-target="#editModal">
+                        Assign Table
+                      </a>
+                    </li>
+                    <li>
+                      <a class="dropdown-item text-muted fs-13 py-2 px-3 cursor-pointer custom-dropdown-item"
+                        (click)="openDeleteModal(customer)">
+                        Delete
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+              <div class="mt-2">
+                <div class="text-muted fs-12">
+                  <i class="ri-group-line me-1"></i>
+                  <span class="bg-secondary text-muted px-2 py-1 fs-10 rounded-3">
+                    {{ customer.guests }} guests
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- delete modal -->
+<div class="modal fade" id="deleteRestaurantModal" tabindex="-1" data-bs-backdrop="static"
+  aria-labelledby="deleteRestaurantModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content text-center">
+      <div class="modal-body">
+        <div class="mb-2">
+          <i class="ri-error-warning-line text-primary fs-4"></i>
+        </div>
+        <p class="text-muted fs-16 mb-3">Are you sure to delete reservation?</p>
+        <div class="d-flex justify-content-center gap-2">
+          <button type="button" class="btn btn-secondary text-muted fs-14 btn-sm px-3 rounded-2"
+            data-bs-dismiss="modal">No</button>
+          <button type="button" class="btn btn-primary btn-sm px-3 fs-14 rounded-2"
+            (click)="confirmDelete()">Yes</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- assign table modal -->
+<div class="modal fade" id="editModal" tabindex="-1" data-bs-backdrop="static" aria-labelledby="editModalLabel"
+  aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content position-relative p-2">
+      <div class="modal-header border-bottom-0">
+      </div>
+      <div class="mx-3">
+        <h2 class="modal-title fw-bold fs-16 text-black w-100 mb-2" id="editModalLabel">
+          Assign Table
+        </h2>
+        <div class="modal-body">
+
+          <div *ngIf="availableTables.length > 0">
+            <div class="d-flex flex-wrap">
+              <div *ngFor="let table of availableTables" (click)="selectTable(table)"
+                class="d-flex flex-column align-items-start gap-1 py-7 rounded-3 p-3 cursor-pointer">
+                <div>
+                  <div [ngClass]="{ 'bg-primary': selectedTable === table, 'bg-secondary': selectedTable !== table }"
+                    class="rounded-pill chair-h chair-h-108 ms-4"></div>
+                </div>
+
+                <div class="d-flex align-items-center gap-1">
+                  <div class="d-flex flex-column">
+                    <div [ngClass]="{ 'bg-primary': selectedTable === table, 'bg-secondary': selectedTable !== table }"
+                      class="rounded-pill chair-v chair-v-90"></div>
+                  </div>
+
+                  <div [ngClass]="{
+            'bg-primary text-white': selectedTable === table,
+            'bg-light': selectedTable !== table
+          }" class="text-center table-box table-box-sm rounded-3 
+            d-flex flex-column justify-content-center align-items-center fs-12 fw-semibold 
+            position-relative px-3 py-2">
+                    <p class="fw-bold mb-1">Title: {{ table.title }}</p>
+                    <p class="mb-0 fs-11">Capacity: {{ table.capacity }}</p>
+                  </div>
+
+                  <div class="d-flex flex-column">
+                    <div [ngClass]="{ 'bg-primary': selectedTable === table, 'bg-secondary': selectedTable !== table }"
+                      class="rounded-pill chair-v chair-v-90"></div>
+                  </div>
+                </div>
+
+                <div class="d-flex justify-content-center gap-1">
+                  <div [ngClass]="{ 'bg-primary': selectedTable === table, 'bg-secondary': selectedTable !== table }"
+                    class="rounded-pill chair-h chair-h-108 ms-4"></div>
+                </div>
+              </div>
+            </div>
+            <!-- Time Slot Selection -->
+            <div *ngIf="selectedTable" class="d-flex flex-wrap gap-2 mt-4">
+              <div *ngFor="let slot of displayTimeSlots; let i = index" (click)="selectSlot(slot)" [ngClass]="{
+         'bg-primary text-white': selectedSlot === slot,
+         'bg-light cursor-pointer': selectedTable && selectedSlot !== slot
+       }" class="fs-12 py-2 px-3 rounded-5 text-center">
+                {{ slot }}
+              </div>
+            </div>
+
+          </div>
+
+
+          <div class="modal-footer border-top-0 mt-7">
+            <button type="button" class="btn btn-secondary btn-sm text-muted rounded-2 px-3"
+              data-bs-dismiss="modal">Cancel</button>
+            <button type="button" class="btn btn-primary btn-sm rounded-2 px-4" (click)="onSave()">Save</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

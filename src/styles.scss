@@ -1,0 +1,40 @@
+
+@font-face {
+    font-family: 'Inter';
+    src: url("../public/fonts/Inter_18pt-Regular.ttf");
+}
+
+body {
+    font-family: Inter, sans-serif;
+overflow-x: hidden !important; 
+overflow-y: auto;
+    
+}
+
+:root,
+[data-bs-theme='light'] {
+  --bs-primary: #d24545 !important;
+  --bs-primary-rgb: 210, 69, 69 !important;
+  --bs-primary-hover: #b83a3a;
+  --bs-primary-active: #a03030;
+  --bs-primary-disabled: #f2bdbd;
+
+  --bs-secondary: #f2f6fc;
+  --bs-secondary-rgb: 242, 246, 252;
+  --bs-secondary-hover: #e6edf8;
+  --bs-secondary-active: #d8e3f2;
+  --bs-secondary-disabled: #fafbfd;
+
+  --bs-success: #28a745;
+  --bs-success-rgb: 40, 167, 69;
+  --bs-success-hover: #218838;
+  --bs-success-active: #1e7e34;
+  --bs-success-disabled: #bde5c8;
+
+  --bs-danger: #eb5757;
+  --bs-danger-rgb: 235, 87, 87;
+  --bs-danger-hover: #d94343;
+  --bs-danger-active: #c23636;
+  --bs-danger-disabled: #f5cfcf;
+}
+

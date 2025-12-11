@@ -1,0 +1,45 @@
+<div class="px-3 mt-6">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="fw-bold fs-19 mb-0 ms-1">Customer</h2>
+    <button class="btn btn-primary btn-sm d-flex align-items-center gap-1 px-3 rounded-2" (click)="exportToPDF()">
+      <i class="ri-arrow-up-fill fs-14"></i>
+      <span class="fs-12">Export</span>
+    </button>
+  </div>
+
+  <!-- Search -->
+  <div class="col-12">
+    <div class="input-group mb-4 position-sticky">
+      <input type="text" class="form-control rounded-start-pill text-muted fs-13 ps-4" placeholder="Search here...."
+        (input)="onSearch($event)" />
+      <button class="btn btn-primary z-1 position-relative rounded-end-pill">
+        <i class="ri-search-line"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- customer table -->
+  <div class="table-responsive rounded-4 bg-white">
+    <table class="table custom-table table-sm rounded-3 w-100 overflow-hidden shadow-sm border">
+      <thead class="thead-custom">
+        <tr class="fs-14 text-center border-top-4">
+          <th>First Name</th>
+          <th>Last Name</th>
+          <th>Email</th>
+          <th>Phone</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="fs-13 text-center" *ngFor="let res of reservations">
+          <td>{{ res.first_name }}</td>
+          <td>{{ res.last_name }}</td>
+          <td>{{ res.email }}</td>
+          <td>{{ res.contact_info }}</td>
+        </tr>
+        <tr *ngIf="reservations.length === 0">
+          <td colspan="4" class="text-center text-muted fs-12">No records found</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

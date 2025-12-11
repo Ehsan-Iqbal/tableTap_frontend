@@ -1,0 +1,584 @@
+<div class="ps-4 mt-6">
+  <div class="row w-100">
+    <div class="d-flex justify-content-between align-items-center mb-3 px-1">
+      <h2 class="fw-bold fs-19 mb-0 ms-1">Reservation</h2>
+      <button class="btn btn-primary btn-sm d-flex align-items-center gap-1 px-3 rounded-2" data-bs-toggle="modal"
+        data-bs-target="#addLocationModal" (click)="reservationForm.reset()">
+        <i class="ri-add-line fs-14"></i>
+        <span class="fs-12">Add Reservation</span>
+      </button>
+    </div>
+
+    <!-- Next add modal -->
+    <div class="modal fade" id="addLocationModal" tabindex="-1" data-bs-backdrop="static"
+      aria-labelledby="addLocationModalLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content position-relative p-2">
+          <div class="modal-header border-bottom-0 mt-2">
+            <button type="button" class="btn-close fs-9 position-absolute end-0 me-3" data-bs-dismiss="modal"
+              #closeNextModal aria-label="Close"></button>
+          </div>
+
+          <h2 class="modal-title fw-bold fs-16 text-black text-center w-100" id="addLocationModalLabel">
+            Add Reservation
+          </h2>
+
+          <div class="modal-body position-relative mb-2">
+            <form [formGroup]="reservationForm">
+
+              <div class="row mb-5 mt-4">
+                <div class="col-6 position-relative">
+                  <input id="Firstname" type="text" formControlName="firstname"
+                    class="form-control fs-12 p-2 rounded-2 shadow-none custom-input" placeholder=" "
+                    autocomplete="off" />
+                  <label for="Firstname" class="custom-label position-absolute bg-white ms-2 fs-12 text-muted">
+                    First Name
+                  </label>
+                  <div class="text-danger fs-11" *ngIf="f['firstname'].touched && f['firstname'].errors?.['required']">
+                    First name is required
+                  </div>
+                </div>
+
+                <div class="col-6 position-relative">
+                  <input id="Lastname" type="text" formControlName="lastname"
+                    class="form-control fs-12 p-2 rounded-2 shadow-none custom-input" placeholder=" "
+                    autocomplete="off" />
+                  <label for="Lastname" class="custom-label position-absolute ms-2 fs-12 bg-white text-muted">
+                    Last Name
+                  </label>
+                </div>
+              </div>
+              <div class="row mb-5">
+                <div class="col-6 position-relative">
+                  <input id="Number" type="tel" formControlName="phone"
+                    class="form-control fs-12 p-2 rounded-2 shadow-none custom-input" placeholder=" "
+                    autocomplete="off" />
+                  <label for="Number" class="custom-label position-absolute bg-white ms-2 fs-12 text-muted">
+                    Phone Number
+                  </label>
+                  <div class="text-danger fs-11" *ngIf="f['phone'].touched && f['phone'].errors?.['required']">
+                    Phone number is required
+                  </div>
+                </div>
+                <div class="col-6 position-relative">
+                  <input id="email" type="email" formControlName="email"
+                    class="form-control fs-12 p-2 rounded-2 shadow-none custom-input" placeholder=" "
+                    autocomplete="off" />
+                  <label for="email" class="custom-label position-absolute ms-2 fs-12 bg-white text-muted">
+                    Email Address
+                  </label>
+                  <div class="text-danger fs-11" *ngIf="f['email'].touched && f['email'].errors?.['required']">
+                    Email is required
+                  </div>
+                  <div class="text-danger fs-11"
+                    *ngIf="f['email'].touched && (f['email'].errors?.['email'] || f['email'].errors?.['pattern'])">
+                    Please enter a valid email
+                  </div>
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="col-4 position-relative">
+                  <input id="Guests" type="number" min="1" formControlName="guests"
+                    class="form-control fs-12 p-2 rounded-2 shadow-none custom-input" placeholder=" "
+                    autocomplete="off" />
+                  <label for="Guests" class="custom-label position-absolute bg-white ms-2 fs-12 text-muted">
+                    Guests
+                  </label>
+                  <div class="text-danger fs-11" *ngIf="f['guests'].touched && f['guests'].errors?.['required']">
+                    Guests are required
+                  </div>
+                </div>
+                <div class="col-4 position-relative">
+                  <input type="date" formControlName="date"
+                    class="form-control fs-12 p-2 rounded-2 shadow-none custom-input" placeholder=" "
+                    autocomplete="off" />
+                  <label class="custom-label position-absolute ms-2 fs-12 bg-white text-muted">
+                    dd/mm/yy
+                  </label>
+                  <div class="text-danger fs-11" *ngIf="f['date'].touched && f['date'].errors?.['required']">
+                    Date is required
+                  </div>
+                </div>
+
+                <div class="col-4 position-relative">
+                  <input id="Notes" type="text" formControlName="notes"
+                    class="form-control fs-12 p-2 rounded-2 shadow-none custom-input" placeholder=" "
+                    autocomplete="off" />
+                  <label for="Notes" class="custom-label position-absolute ms-2 fs-12 bg-white text-muted">
+                    Notes (optional)
+                  </label>
+                </div>
+              </div>
+
+            </form>
+          </div>
+
+          <div class="modal-footer border-top-0 mt-7 gap-1">
+            <button type="button" class="btn btn-secondary btn-sm rounded-2 text-muted px-3"
+              data-bs-dismiss="modal">Cancel</button>
+            <button type="button" class="btn btn-primary rounded-2 btn-sm px-4" (click)="onNext()">Next</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- show table modal -->
+    <div class="modal fade" id="nextModal" tabindex="-1" data-bs-backdrop="static" aria-labelledby="nextModalLabel"
+      aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content position-relative p-2">
+          <div class="modal-header border-bottom-0 mt-2">
+            <button type="button" class="btn-close fs-9 position-absolute end-0 me-3" data-bs-dismiss="modal"
+              aria-label="Close"></button>
+          </div>
+
+          <h2 class="modal-title fw-bold fs-16 text-black text-center w-100" id="nextModalLabel">
+            Available Tables
+          </h2>
+
+          <div class="modal-body">
+
+            <div *ngIf="availableTables.length > 0">
+              <div class="d-flex flex-wrap">
+                <div *ngFor="let table of availableTables" (click)="selectTable(table)"
+                  class="d-flex flex-column align-items-start gap-1 py-7 rounded-3 p-3 cursor-pointer">
+                  <div>
+                    <div [ngClass]="{ 'bg-primary': selectedTable === table, 'bg-secondary': selectedTable !== table }"
+                      class="rounded-pill chair-h chair-h-108 ms-4"></div>
+                  </div>
+
+                  <div class="d-flex align-items-center gap-1">
+                    <div class="d-flex flex-column">
+                      <div
+                        [ngClass]="{ 'bg-primary': selectedTable === table, 'bg-secondary': selectedTable !== table }"
+                        class="rounded-pill chair-v chair-v-90"></div>
+                    </div>
+
+                    <div [ngClass]="{
+            'bg-primary text-white': selectedTable === table,
+            'bg-light': selectedTable !== table
+          }" class="text-center table-box table-box-sm rounded-3 
+            d-flex flex-column justify-content-center align-items-center fs-12 fw-semibold 
+            position-relative px-3 py-2">
+                      <p class="fw-bold mb-1">Title: {{ table.title }}</p>
+                      <p class="mb-0 fs-11">Capacity: {{ table.capacity }}</p>
+                    </div>
+
+                    <div class="d-flex flex-column">
+                      <div
+                        [ngClass]="{ 'bg-primary': selectedTable === table, 'bg-secondary': selectedTable !== table }"
+                        class="rounded-pill chair-v chair-v-90"></div>
+                    </div>
+                  </div>
+
+                  <div class="d-flex justify-content-center gap-1">
+                    <div [ngClass]="{ 'bg-primary': selectedTable === table, 'bg-secondary': selectedTable !== table }"
+                      class="rounded-pill chair-h chair-h-108 ms-4"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div *ngIf="selectedTable" class="d-flex justify-content-start gap-2 flex-wrap mt-4">
+                <div *ngFor="let slot of displayTimeSlots; let i = index" (click)="selectSlot(timeSlots[i])" [ngClass]="{
+        'bg-primary text-white': selectedSlot === timeSlots[i],
+        'bg-light cursor-pointer': selectedTable && selectedSlot !== timeSlots[i]
+      }" class="fs-12 py-2 px-3 rounded-5">
+                  {{ slot }}
+                </div>
+              </div>
+            </div>
+            <div class="modal-footer border-top-0 mt-7">
+              <button type="button" class="btn btn-secondary btn-sm text-muted rounded-2 px-3"
+                data-bs-dismiss="modal">Cancel</button>
+              <button type="button" class="btn btn-primary btn-sm rounded-2 px-4" (click)="onSave()">Save</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- search and date -->
+    <div class="col-12 d-flex flex-md-row align-items-baseline gap-3 px-1">
+      <div class="input-group mb-md-3 w-100 w-md-auto">
+        <input type="text" class="form-control rounded-start-pill text-muted fs-13 ps-4" placeholder="Search here...."
+          (input)="onSearch($event)" />
+        <button class="btn btn-primary z-1 position-relative rounded-end-pill">
+          <i class="ri-search-line"></i>
+        </button>
+      </div>
+
+      <div class="d-flex align-items-center">
+        <input class="form-control rounded-2 text-muted fs-13" type="date" (change)="onDateChange($event)" />
+      </div>
+
+    </div>
+
+    <!-- UpComing Explore -->
+    <div class="col-12 d-flex justify-content-between align-items-center flex-wrap mb-3 px-1">
+      <h2 class="fw-bold fs-17 ms-1">Reservation List</h2>
+      <div class="mb-0 mt-2 mt-md-0">
+        <div class="border rounded-2 border-danger">
+          <div class="d-flex flex-column flex-md-row gap-1 p-1" role="group">
+            <button type="button" (click)="setActive('upcoming')" [ngClass]="{
+        'btn btn-sm fw-semibold fs-12 fs-md-13 border-0 rounded-2': true,
+        'btn-primary text-white': activeTab === 'upcoming',
+        'text-primary': activeTab !== 'upcoming'
+      }">
+              UpComing
+            </button>
+
+            <button type="button" (click)="setActive('explore')" [ngClass]="{
+        'btn btn-sm fw-semibold fs-12 fs-md-13 border-0 rounded-2': true,
+        'btn-primary text-white': activeTab === 'explore',
+        'text-primary': activeTab !== 'explore'
+      }">
+              Explore
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- table -->
+    <div class="table-responsive rounded-3 bg-white px-1">
+      <table class="table custom-table table-sm rounded-3 w-100 overflow-hidden shadow-sm border">
+        <thead class="thead-custom">
+          <tr class="fs-14 text-center border-top-4">
+            <th>Name</th>
+            <th>Phone</th>
+            <th>Email</th>
+            <th>Guest</th>
+            <th>Table</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="fs-12 text-center" *ngFor="let reservation of reservations">
+            <td>{{ reservation.name }}</td>
+            <td>{{ reservation.phone }}</td>
+            <td>{{ reservation.email }}</td>
+            <td>{{ reservation.guest }}</td>
+            <td>{{ reservation.table }}</td>
+            <td>{{ reservation.date }}</td>
+            <td>{{ reservation.time }}</td>
+            <td>
+              <div class="dropdown">
+                <button class="btn btn-sm p-0 bg-transparent border-0" type="button" id="dropdownMenuBtn"
+                  data-bs-toggle="dropdown" aria-expanded="false">
+                  <i class="ri-more-2-line fs-6 cursor-pointer"></i>
+                </button>
+
+                <ul
+                  class="dropdown-menu dropdown-menu-end text-center custom-dropdown rounded-2 p-0 shadow position-fixed z-3"
+                  aria-labelledby="dropdownMenuBtn">
+                  <li>
+                    <a class="dropdown-item d-flex align-items-center gap-2 fs-13 text-muted py-2 px-3 custom-dropdown-item cursor-pointer"
+                      (click)="openViewModal(reservation._id)">
+                      <i class="ri-eye-line"></i> View
+                    </a>
+                  </li>
+                  <li>
+                    <a class="dropdown-item d-flex align-items-center gap-2 fs-13 text-muted py-2 px-3 custom-dropdown-item cursor-pointer"
+                      data-bs-toggle="modal" data-bs-target="#editModal" (click)="setReservationToEdit(reservation)">
+                      <i class="ri-edit-line"></i> Edit
+                    </a>
+                  </li>
+                  <li>
+                    <a class="dropdown-item d-flex align-items-center gap-2 fs-13 text-muted py-2 px-3 custom-dropdown-item cursor-pointer"
+                      data-bs-toggle="modal" data-bs-target="#deleteRestaurantModal"
+                      (click)="setReservationToDelete(reservation)">
+                      <i class="ri-delete-bin-line"></i> Delete
+                    </a>
+                  </li>
+                </ul>
+              </div>
+
+
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <!-- show table -->
+    <div class="modal fade" id="availableTablesModal" tabindex="-1" data-bs-backdrop="static"
+      aria-labelledby="availableTablesModal" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content position-relative p-2">
+          <div class="modal-header border-bottom-0 mt-2">
+            <button type="button" class="btn-close fs-9 position-absolute end-0 me-3" data-bs-dismiss="modal"
+              #closesaveModal aria-label="Close"></button>
+          </div>
+
+          <h2 class="modal-title fw-bold fs-16 text-black text-center w-100" id="availableTablesModal">
+            Edit Available Tables
+          </h2>
+
+          <div class="modal-body">
+
+            <div *ngIf="availableTables.length > 0">
+              <div class="d-flex flex-wrap">
+                <div *ngFor="let table of availableTables" (click)="selectTable(table)"
+                  class="d-flex flex-column align-items-start gap-1 py-7 rounded-3 p-3 cursor-pointer">
+                  <div>
+                    <div [ngClass]="{ 'bg-primary': selectedTable === table, 'bg-secondary': selectedTable !== table }"
+                      class="rounded-pill chair-h chair-h-108 ms-4"></div>
+                  </div>
+
+                  <div class="d-flex align-items-center gap-1">
+                    <div class="d-flex flex-column">
+                      <div
+                        [ngClass]="{ 'bg-primary': selectedTable === table, 'bg-secondary': selectedTable !== table }"
+                        class="rounded-pill chair-v chair-v-90"></div>
+                    </div>
+
+                    <div [ngClass]="{
+            'bg-primary text-white': selectedTable === table,
+            'bg-light': selectedTable !== table
+          }" class="text-center table-box table-box-sm rounded-3 
+            d-flex flex-column justify-content-center align-items-center fs-12 fw-semibold 
+            position-relative px-3 py-2">
+                      <p class="fw-bold mb-1">Title: {{ table.title }}</p>
+                      <p class="mb-0 fs-11">Capacity: {{ table.capacity }}</p>
+                    </div>
+
+                    <div class="d-flex flex-column">
+                      <div
+                        [ngClass]="{ 'bg-primary': selectedTable === table, 'bg-secondary': selectedTable !== table }"
+                        class="rounded-pill chair-v chair-v-90"></div>
+                    </div>
+                  </div>
+
+                  <div class="d-flex justify-content-center gap-1">
+                    <div [ngClass]="{ 'bg-primary': selectedTable === table, 'bg-secondary': selectedTable !== table }"
+                      class="rounded-pill chair-h chair-h-108 ms-4"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div *ngIf="selectedTable" class="d-flex justify-content-start gap-2 flex-wrap mt-4">
+                <div *ngFor="let slot of displayTimeSlots; let i = index" (click)="selectSlot(timeSlots[i])" [ngClass]="{
+        'bg-primary text-white': selectedSlot === timeSlots[i],
+        'bg-light cursor-pointer': selectedTable && selectedSlot !== timeSlots[i]
+      }" class="fs-12 py-2 px-3 rounded-5">
+                  {{ slot }}
+                </div>
+              </div>
+            </div>
+            <div class="modal-footer border-top-0 mt-7">
+              <button type="button" class="btn btn-secondary btn-sm text-muted rounded-2 px-3"
+                data-bs-dismiss="modal">Cancel</button>
+              <button type="button" class="btn btn-primary btn-sm rounded-2 px-4"
+                (click)="onSaveOrUpdate()">Save</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Delete Confirmation -->
+<div class="modal fade" id="deleteRestaurantModal" tabindex="-1" data-bs-backdrop="static"
+  aria-labelledby="deleteRestaurantModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content text-center">
+      <div class="modal-body">
+        <div class="mb-2">
+          <i class="ri-error-warning-line text-primary fs-4"></i>
+        </div>
+        <p class="text-muted fs-16 mb-3">Are you sure to delete reservation?</p>
+        <div class="d-flex justify-content-center gap-2">
+          <button type="button" class="btn btn-secondary text-muted fs-14 btn-sm px-3 rounded-2"
+            data-bs-dismiss="modal">No</button>
+          <button type="button" class="btn btn-primary btn-sm px-3 fs-14 rounded-2" (click)="confirmDelete()">
+            Yes
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- view restaurant -->
+<div class="modal fade" id="viewModal" tabindex="-1" data-bs-backdrop="static" aria-labelledby="viewModalLabel"
+  aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content position-relative p-2">
+      <div class="modal-header border-bottom-0 mt-2">
+        <button type="button" class="btn-close fs-9 position-absolute end-0 me-3" data-bs-dismiss="modal"
+          aria-label="Close"></button>
+      </div>
+
+      <div class="mx-3">
+        <h2 class="modal-title fw-bold fs-16 text-black text-center w-100 mb-3" id="viewModalLabel">
+          View Customer Information
+        </h2>
+
+        <div *ngIf="viewReservation">
+          <div class="row mb-5 mt-4">
+            <div class="col-6 position-relative">
+              <!-- <input type="text" class="form-control fs-12 p-2 rounded-2 shadow-none custom-input"
+                [value]="viewReservation.first_name + ' ' + viewReservation.last_name" readonly /> -->
+              <input type="text" class="form-control fs-12 p-2 rounded-2 shadow-none custom-input"
+                [value]="viewReservation?.first_name + ' ' + viewReservation?.last_name" readonly />
+              <label class="custom-label position-absolute bg-white ms-2 fs-12 text-muted">
+                Full Name
+              </label>
+            </div>
+
+            <div class="col-6 position-relative">
+              <input type="text" class="form-control fs-12 p-2 rounded-2 shadow-none custom-input"
+                [value]="viewReservation?.guests" readonly />
+              <label class="custom-label position-absolute ms-2 fs-12 bg-white text-muted">
+                Number of Guests
+              </label>
+            </div>
+          </div>
+
+          <div class="row mb-5">
+            <div class="col-6 position-relative">
+              <input type="text" class="form-control fs-12 p-2 rounded-2 shadow-none custom-input"
+                [value]="viewReservation?.email" readonly />
+              <label class="custom-label position-absolute bg-white ms-2 fs-12 text-muted">
+                Email Address
+              </label>
+            </div>
+
+            <div class="col-6 position-relative">
+              <input type="text" class="form-control fs-12 p-2 rounded-2 shadow-none custom-input"
+                [value]="viewReservation?.contact_info" readonly />
+              <label class="custom-label position-absolute ms-2 fs-12 bg-white text-muted">
+                Phone Number
+              </label>
+            </div>
+          </div>
+
+          <div class="col-12 position-relative">
+            <textarea class="form-control fs-12 p-2 rounded-2 shadow-none custom-input" rows="4" readonly>
+  {{ viewReservation?.notes }}
+</textarea>
+            <label class="custom-label position-absolute ms-2 fs-12 bg-white text-muted">
+              Note
+            </label>
+          </div>
+
+          <div class="row gap-2 mt-4 mb-5">
+            <div class="col d-flex">
+              <div class="border p-4 text-center shadow-sm rounded-3 w-100 h-100">
+                <i class="ri-restaurant-line bg-secondary rounded-3 p-2"></i>
+                <h6 class="text-muted fs-10 mt-3">Table</h6>
+                <p class="text-muted fs-10 mb-0">{{ viewReservation.table?.title }}</p>
+              </div>
+            </div>
+            <div class="col d-flex">
+              <div class="border p-4 text-center shadow-sm rounded-3 w-100 h-100">
+                <i class="ri-calendar-line bg-secondary rounded-3 p-2"></i>
+                <h6 class="text-muted fs-10 mt-3">Date</h6>
+                <p class="text-muted fs-10 mb-0">{{ viewReservation.booking_date | date }}</p>
+              </div>
+            </div>
+            <div class="col d-flex">
+              <div class="border p-4 text-center shadow-sm rounded-3 w-100 h-100">
+                <i class="ri-time-line bg-secondary rounded-3 p-2"></i>
+                <h6 class="text-muted fs-10 mt-3">Time</h6>
+                <p class="text-muted fs-10 mb-0">
+                  {{ viewReservation.time_slot_start | date:'shortTime' }} -
+                  {{ viewReservation.time_slot_end | date:'shortTime' }}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- edit restaurant -->
+<div class="modal fade" id="editModal" tabindex="-1" data-bs-backdrop="static" aria-labelledby="editModalLabel"
+  aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content position-relative p-2">
+      <div class="modal-header border-bottom-0 mt-2">
+        <button type="button" class="btn-close fs-9 position-absolute end-0 me-3" data-bs-dismiss="modal"
+          aria-label="Close"></button>
+      </div>
+
+      <h2 class="modal-title fw-bold fs-16 text-black text-center w-100 mb-3" id="editModalLabel">
+        Edit Reservation
+      </h2>
+
+      <div class="modal-body">
+        <form [formGroup]="reservationForm">
+
+          <div class="row mb-5 mt-4">
+            <div class="col-6 position-relative">
+              <input id="firstname" type="text" formControlName="firstname"
+                class="form-control fs-12 p-2 rounded-2 shadow-none custom-input" placeholder=" " />
+              <label for="firstname" class="custom-label position-absolute bg-white ms-2 fs-12 text-muted">First
+                Name</label>
+            </div>
+            <div class="col-6 position-relative">
+              <input id="lastname" type="text" formControlName="lastname"
+                class="form-control fs-12 p-2 rounded-2 shadow-none custom-input" placeholder=" " />
+              <label for="lastname" class="custom-label position-absolute bg-white ms-2 fs-12 text-muted">Last
+                Name</label>
+            </div>
+          </div>
+
+          <div class="row mb-5">
+            <div class="col-6 position-relative">
+              <input id="phone" type="tel" formControlName="phone"
+                class="form-control fs-12 p-2 rounded-2 shadow-none custom-input" placeholder=" " />
+              <label for="phone" class="custom-label position-absolute bg-white ms-2 fs-12 text-muted">Phone
+                Number</label>
+            </div>
+            <div class="col-6 position-relative">
+              <input id="emailAddress" type="email" formControlName="email"
+                class="form-control fs-12 p-2 rounded-2 shadow-none custom-input" placeholder=" " autocomplete="off" />
+              <label for="emailAddress" class="custom-label position-absolute ms-2 fs-12 bg-white text-muted">
+                Email Address
+              </label>
+              <div class="text-danger fs-11" *ngIf="f['email'].touched && f['email'].errors?.['required']">
+                Email is required
+              </div>
+              <div class="text-danger fs-11"
+                *ngIf="f['email'].touched && (f['email'].errors?.['email'] || f['email'].errors?.['pattern'])">
+                Please enter a valid email
+              </div>
+            </div>
+          </div>
+
+          <div class="row mb-5">
+            <div class="col-4 position-relative">
+              <input id="guests" type="number" min="1" formControlName="guests"
+                class="form-control fs-12 p-2 rounded-2 shadow-none custom-input" placeholder=" " />
+              <label for="guests" class="custom-label position-absolute bg-white ms-2 fs-12 text-muted">Guests</label>
+            </div>
+            <div class="col-4 position-relative">
+              <input type="date" formControlName="date"
+                class="form-control fs-12 p-2 rounded-2 shadow-none custom-input" placeholder=" " />
+              <label class="custom-label position-absolute bg-white ms-2 fs-12 text-muted">Date</label>
+            </div>
+            <div class="col-4 position-relative">
+              <input id="notes" type="text" formControlName="notes"
+                class="form-control fs-12 p-2 rounded-2 shadow-none custom-input" placeholder=" " />
+              <label for="notes" for="notes" class="custom-label position-absolute bg-white ms-2 fs-12 text-muted">Notes
+                (optional)</label>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <div class="modal-footer border-top-0 mt-3">
+        <button type="button" class="btn btn-secondary btn-sm text-muted rounded-2 px-3"
+          data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-primary" (click)="onNextOrUpdate()">Next</button>
+      </div>
+    </div>
+  </div>
+</div>

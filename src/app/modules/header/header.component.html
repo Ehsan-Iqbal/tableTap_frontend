@@ -1,0 +1,65 @@
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg bg-secondary shadow-sm rounded-4 mx-3 position-sticky z-1">
+  <div class="container-fluid mx-3">
+    <div class="d-flex align-items-center justify-content-between w-100">
+      <div class="d-flex align-items-center">
+        <button class="btn d-lg-none me-3 p-0" type="button" (click)="toggleSidebar()">
+          <i class="ri-align-left text-primary fs-5"></i>
+        </button>
+        <div>
+          <h6 class="mb-1 fw-semibold text-black d-flex align-items-center gap-2">
+            {{ greetingMessage }}
+            <img src="images/svg-icon.svg" alt="" width="20" height="20">
+          </h6>
+
+          <p class="mb-0 text-muted fs-12">Welcome to Dashboard</p>
+        </div>
+      </div>
+
+      <div class="d-flex align-items-center" role="button" data-bs-toggle="modal" data-bs-target="#navbarModal">
+        <i class="ri-store-2-line me-2"></i>
+        <span class="fw-semibold fs-14 d-none d-sm-inline">
+          {{ selectedRestaurantName || 'Select Restaurant' }}
+        </span>
+      </div>
+
+    </div>
+  </div>
+</nav>
+
+<!-- Modal -->
+<div class="modal fade" id="navbarModal" tabindex="-1" aria-labelledby="navbarModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header border-0">
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="row g-4 gap-4 gap-md-0">
+          <div class="col-12 col-sm-6 col-md-4" *ngFor="let card of cards">
+            <div class="card h-100 shadow-sm position-relative rounded-3 overflow-hidden">
+              <div class="position-relative">
+                <img [src]="card.image" class="card-img-top object-fit-cover rounded-top-3 w-100 image-center"
+                  height="130rem" alt="{{ card.name }}" />
+              </div>
+              <div class="card-body">
+                <h2 class="fw-bold fs-13 text-black mb-2">{{ card.name }}</h2>
+                <p class="text-muted fs-12 mb-1">
+                  <i class="ri-map-pin-line me-1 fs-14"></i>{{ card.location }}
+                </p>
+                <p class="text-muted fs-12 mb-2">
+                  <i class="ri-phone-line me-1 fs-14"></i>{{ card.phone }}
+                </p>
+                <button class="btn btn-sm rounded-2 w-100 fs-13"
+                  [ngClass]="{'btn-primary': selectedRestaurantId !== card.id, 'btn-success': selectedRestaurantId === card.id}"
+                  (click)="selectRestaurant(card)">
+                  {{ selectedRestaurantId === card.id ? 'Selected' : 'Select' }}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

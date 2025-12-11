@@ -1,0 +1,85 @@
+<div class="mx-3 mt-6">
+  <h2 class="fw-bold fs-17 mb-0 ms-1">Profile Setting</h2>
+
+  <div class="card border shadow-sm w-auto mt-3">
+    <div class="card-body p-4">
+      <div class="position-relative d-inline-block rounded-circle">
+        <img [src]="selectedImagePreview" class="rounded-circle object-fit-cover" height="120" width="120"
+          alt="Profile Picture" />
+        <input type="file" #fileInput (change)="onFileSelected($event)" accept="image/*" hidden>
+
+        <div class="position-absolute start-50 class-image" (click)="fileInput.click()">
+          <div
+            class="bg-primary text-white rounded-circle cursor-pointer d-flex justify-content-center align-items-center h-100 w-100">
+            <i class="ri-camera-line fs-14"></i>
+          </div>
+        </div>
+      </div>
+      <div class="mx-2">
+        <h2 class="card-text fw-bold fs-16 mt-3 text-capitalize">{{ username }}</h2>
+        <p class="bg-secondary text-muted px-2 py-2 fs-10 text-capitalize rounded-5 d-inline-block">
+          {{ roleName }}
+        </p>
+      </div>
+      <div class="row mb-5 mt-1">
+        <div class="col-6 position-relative">
+          <input id="Firstname" type="text" class="form-control fs-12 p-2 custom-input rounded-2 shadow-none"
+            placeholder=" " autocomplete="off" [(ngModel)]="firstName" />
+          <label for="Firstname" class="custom-label position-absolute ms-2 fs-12 bg-white text-muted">
+            First Name
+          </label>
+        </div>
+        <div class="col-6 position-relative">
+          <input id="lastName" type="text" class="form-control fs-12 p-2 custom-input rounded-2 shadow-none"
+            placeholder=" " autocomplete="off" [(ngModel)]="lastName" />
+          <label for="lastName" class="custom-label position-absolute ms-2 fs-12 bg-white text-muted">
+            Last Name
+          </label>
+        </div>
+      </div>
+      <div class="row">
+        <div class="position-relative mb-5 col-6">
+          <input id="username" type="text" class="form-control fs-12 p-2 custom-input rounded-2 shadow-none"
+            placeholder=" " autocomplete="off" [(ngModel)]="username" readonly />
+          <label for="username" class="custom-label position-absolute ms-2 fs-12 bg-white text-muted">
+            User Name
+          </label>
+        </div>
+        <div class="position-relative mb-5 col-6">
+          <input id="email" type="text" class="form-control fs-12 p-2 custom-input rounded-2 shadow-none"
+            placeholder=" " autocomplete="off" [(ngModel)]="email" readonly />
+          <label for="email" class="custom-label position-absolute ms-2 fs-12 bg-white text-muted">
+            Email Address
+          </label>
+        </div>
+      </div>
+      <div class="row">
+        <div class="position-relative mb-3 col-6">
+          <input id="Password" type="password" [(ngModel)]="password" name="password" (input)="checkPasswords()"
+            class="form-control fs-12 p-2 custom-input rounded-2 shadow-none" placeholder=" " />
+          <label for="Password" class="custom-label position-absolute ms-2 fs-12 bg-white text-muted">
+            Password
+          </label>
+        </div>
+
+        <div class="position-relative mb-3 col-6">
+          <input id="ConfirmPassword" type="password" [(ngModel)]="confirmPassword" name="confirmPassword"
+            (input)="checkPasswords()" class="form-control fs-12 p-2 custom-input rounded-2 shadow-none"
+            placeholder=" " />
+          <label for="ConfirmPassword" class="custom-label position-absolute ms-2 fs-12 bg-white text-muted">
+            Confirm Password
+          </label>
+        </div>
+      </div>
+
+      <div *ngIf="passwordError" class="text-danger fs-12 mt-1">
+        {{ passwordError }}
+      </div>
+
+      <button (click)="onSaveChanges()" class="btn btn-sm btn-primary rounded-2 float-end fs-13">
+        <i class="ri-save-line text-white me-1"></i>Save Changes
+      </button>
+
+    </div>
+  </div>
+</div>

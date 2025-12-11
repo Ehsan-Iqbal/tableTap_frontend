@@ -1,0 +1,339 @@
+<div class="px-3 mt-6">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="fw-bold fs-19 mb-0 ms-1">Staff</h2>
+        <button class="btn btn-primary btn-sm fs-13" data-bs-toggle="modal" data-bs-target="#addModal">
+            + Add Staff
+        </button>
+    </div>
+
+    <!-- Add Staff Modal -->
+    <div class="modal fade" id="addModal" tabindex="-1" data-bs-backdrop="static" aria-labelledby="addModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content position-relative p-2">
+                <div class="modal-header border-bottom-0 mt-2">
+                    <button type="button" class="btn-close fs-9 position-absolute end-0 me-3"
+                        data-bs-dismiss="modal"></button>
+                </div>
+                <h2 class="modal-title fw-bold fs-16 text-black text-center w-100 mb-3" id="addModalLabel">
+                    Add Staff
+                </h2>
+                <div class="mx-3">
+                    <div class="row mb-5">
+                        <div class="col-6 position-relative">
+                            <input id="text" type="text"
+                                class="form-control fs-12 p-2 rounded-2 shadow-none custom-input" placeholder=" "
+                                [(ngModel)]="firstName" />
+                            <label for="text" class="custom-label position-absolute bg-white ms-2 fs-12 text-muted">
+                                First Name
+                            </label>
+                        </div>
+                        <div class="col-6 position-relative">
+                            <input id="Last Name" type="text"
+                                class="form-control fs-12 p-2 rounded-2 shadow-none custom-input" placeholder=" "
+                                [(ngModel)]="lastName" />
+                            <label for="Last Name"
+                                class="custom-label position-absolute ms-2 fs-12 bg-white text-muted">
+                                Last Name
+                            </label>
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-6 position-relative">
+                            <input id="email2" type="email"
+                                class="form-control fs-12 p-2 rounded-2 shadow-none custom-input" placeholder=" "
+                                [(ngModel)]="email" name="email" required #emailCtrl="ngModel" />
+                            <label for="email2" class="custom-label position-absolute ms-2 fs-12 bg-white text-muted">
+                                Email Address
+                            </label>
+
+                            <div class="text-danger fs-11" *ngIf="emailCtrl.touched && emailCtrl.errors?.['required']">
+                                Email is required
+                            </div>
+                            <div class="text-danger fs-11"
+                                *ngIf="emailCtrl.touched && !emailCtrl.errors?.['required'] && !validateEmail(email)">
+                                Please enter a valid email
+                            </div>
+                        </div>
+
+                        <div class="col-6 mb-3 position-relative">
+                            <select class="form-control fs-12 p-2 rounded-2 shadow-none custom-input"
+                                [(ngModel)]="selectedRole" [ngClass]="{'has-value': selectedRole}">
+                                <option class="text-muted" value="" disabled selected>Select a role</option>
+                                <option *ngFor="let role of roles" [value]="role">
+                                    {{ role }}
+                                </option>
+                            </select>
+                            <label class="custom-label position-absolute ms-2 fs-12 bg-white text-muted">
+                                Role
+                            </label>
+                            <i
+                                class="ri-arrow-down-s-line position-absolute end-0 top-50 translate-middle-y me-3 text-muted"></i>
+                        </div>
+
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-12 mb-3 position-relative">
+                            <input id="Password" [type]="showPassword ? 'text' : 'password'"
+                                class="form-control fs-12 p-2 pe-5 rounded-2 shadow-none custom-input" placeholder=" "
+                                [(ngModel)]="password" name="password" minlength="6" required
+                                #passwordInput="ngModel" />
+                            <label for="Password" class="custom-label position-absolute ms-2 fs-12 bg-white text-muted">
+                                Password
+                            </label>
+                            <i class="ri-eye-close-line position-absolute top-50 cursor-pointer text-muted password"
+                                (click)="togglePassword()"></i>
+
+                            <div class="text-danger fs-12 mt-1" *ngIf="passwordInput.invalid && passwordInput.touched">
+                                <span *ngIf="passwordInput.errors?.['required']">
+                                    Password is required.
+                                </span>
+                                <span *ngIf="passwordInput.errors?.['minlength']">
+                                    Password must be at least 6 characters long.
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+
+                </div>
+                <div class="modal-footer border-top-0 gap-1">
+                    <button type="button" class="btn btn-secondary btn-sm rounded-2 text-muted px-3"
+                        data-bs-dismiss="modal">
+                        Cancel
+                    </button>
+                    <button type="button" class="btn btn-primary rounded-2 btn-sm px-4" (click)="addStaff()">
+                        Save
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Staff List Table -->
+    <div class="col-12 mb-4">
+        <div class="input-group position-sticky">
+            <input type="text" class="form-control rounded-start-pill text-muted fs-13 ps-4"
+                placeholder="Search here...." [(ngModel)]="searchTerm" (input)="filterStaff()" />
+            <button class="btn btn-primary z-1 position-relative rounded-end-pill">
+                <i class="ri-search-line"></i>
+            </button>
+        </div>
+    </div>
+
+    <h2 class="fw-bold fs-17 mb-4 ms-1">Staff List</h2>
+
+    <!-- satff list -->
+    <div class="table-responsive rounded-3 bg-white">
+        <table class="table custom-table table-sm rounded-3 w-100 overflow-hidden shadow-sm border">
+            <thead class="thead-custom">
+                <tr class="fs-14 text-center border-top-4">
+                    <th>First Name</th>
+                    <th>Last Name</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Tables</th>
+                    <th>Status</th>
+                    <th>On/Off</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="fs-13 text-muted text-center" *ngFor="let staff of filteredReservations">
+                    <td>{{ staff.first_name }}</td>
+                    <td>{{ staff.last_name }}</td>
+                    <td>{{ staff.email }}</td>
+                    <td>{{ staff?.role?.name }}</td>
+                    <td>{{ staff.assign_tables_count || 0 }}</td>
+                    <td>
+                        <span class="px-2 py-1 fs-13 rounded-3" [ngClass]="{
+              'bg-success text-success bg-opacity-25': staff.status === true,
+              'bg-primary text-primary bg-opacity-25': staff.status === false
+            }" style="--bs-bg-opacity: 0.25;">
+                            {{ staff.status === true?'Active':'Inactive' }}
+                        </span>
+                    </td>
+                    <td>
+                        <div class="form-check form-switch d-flex justify-content-center text-white">
+                            <input class="form-check-input bg-primary border-0 shadow-none text-white" type="checkbox"
+                                [checked]="staff.status === true"
+                                (change)="toggleStaffStatus($any($event.target).checked, staff._id)" />
+
+                        </div>
+                    </td>
+                    <td>
+                        <i class="ri-edit-line cursor-pointer text-primary fs-6 me-2" data-bs-toggle="modal"
+                            data-bs-target="#editModal" (click)="openEditModal(staff)"></i>
+                        <i class="ri-eye-line cursor-pointer text-primary fs-6" data-bs-toggle="modal"
+                            data-bs-target="#viewmodal" (click)="openViewModal(staff)"></i>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Edit modal -->
+    <div class="modal fade" id="editModal" tabindex="-1" data-bs-backdrop="static" aria-labelledby="editModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content position-relative p-2">
+                <div class="modal-header border-bottom-0 mt-2">
+                    <button type="button" class="btn-close fs-9 position-absolute end-0 me-3" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="card border-0 w-auto mt-3">
+                    <h2 class="fw-bold fs-16 text-center">Edit Staff</h2>
+                    <div class="card-body p-4">
+                        <div class="mx-2">
+                            <h2 class="card-text fw-bold fs-16 mt-3">
+                                {{ selectedStaff.first_name }} {{ selectedStaff.last_name }}
+                            </h2>
+
+                            <p class="bg-secondary text-muted px-2 py-2 fs-10 me-1 rounded-5 d-inline-block">
+                                {{ roleName }}
+                            </p>
+
+                            <p class="px-3 py-2 fs-10 rounded-5 d-inline-block" [ngClass]="{
+                'bg-secondary bg-opacity-25 text-success':
+                  selectedStaff.status === true,
+                'bg-primary bg-opacity-25 text-primary':
+                  selectedStaff.status === false
+              }">
+                                {{ selectedStaff.status }}
+                            </p>
+
+                            <div class="row mb-5 mt-1">
+                                <div class="col-6 position-relative">
+                                    <input id="Firstname" type="text" class="form-control fs-12"
+                                        [(ngModel)]="selectedStaff.first_name" placeholder="" />
+                                    <label for="Firstname"
+                                        class="custom-label position-absolute bg-white ms-2 fs-12 text-muted">
+                                        First Name
+                                    </label>
+                                </div>
+                                <div class="col-6 position-relative">
+                                    <input id="Lastname" type="text" class="form-control fs-12"
+                                        [(ngModel)]="selectedStaff.last_name" placeholder="" />
+                                    <label for="Lastname"
+                                        class="custom-label position-absolute ms-2 fs-12 bg-white text-muted">
+                                        Last Name
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="row mb-5">
+                                <div class="col-6 position-relative">
+                                    <input type="text"
+                                        class="form-control fs-12 p-2 pe-5 rounded-2 shadow-none custom-input"
+                                        placeholder=" " readonly [value]="selectedRole" />
+                                    <label class="custom-label position-absolute bg-white ms-2 fs-12 text-muted">
+                                        Role
+                                    </label>
+                                    <i class="ri-arrow-down-s-line position-absolute top-50 text-muted cursor-pointer password"
+                                        data-bs-toggle="dropdown"></i>
+                                    <ul
+                                        class="dropdown-menu dropdown-menu-end text-center text-muted custom-dropdown p-0">
+                                        <li *ngFor="let role of roles">
+                                            <a class="dropdown-item cursor-pointer fs-12" (click)="setRole(role)">
+                                                {{ role }}
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div class="col-6 position-relative">
+                                    <input id="email1" type="email" class="form-control fs-12"
+                                        [(ngModel)]="selectedStaff.email" placeholder="" />
+                                    <label for="email1"
+                                        class="custom-label position-absolute ms-2 fs-12 bg-white text-muted">
+                                        Email Address
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div>
+                                <button class="btn btn-sm btn-primary rounded-2 float-end fs-13"
+                                    (click)="saveStaffChanges()">
+                                    <i class="ri-save-line text-white me-1"></i>Save Changes
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- View modal -->
+    <div class="modal fade" id="viewmodal" tabindex="-1" data-bs-backdrop="static" aria-labelledby="viewmodalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content position-relative p-2">
+                <div class="modal-header border-bottom-0 mt-2">
+                    <button type="button" class="btn-close fs-9 position-absolute end-0 me-3" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="card border-0 w-auto mt-3">
+                    <h2 class="fw-bold fs-16 text-center">View Staff</h2>
+                    <div class="card-body p-4">
+                        <div class="mx-2">
+                            <h2 class="card-text fw-bold fs-16 mt-3">
+                                {{ selectedStaff.first_name }} {{ selectedStaff.last_name }}
+                            </h2>
+
+                            <p class="bg-secondary text-muted px-2 py-2 fs-10 me-1 rounded-5 d-inline-block">
+                                {{ roleName }}
+                            </p>
+
+                            <p class="px-3 py-2 fs-10 rounded-5 d-inline-block" [ngClass]="{
+                'bg-secondary bg-opacity-25 text-success':
+                  selectedStaff.status === true,
+                'bg-primary bg-opacity-25 text-primary':
+                  selectedStaff.status=== false
+              }">
+                                {{ selectedStaff.status }}
+                            </p>
+
+                            <div class="row mb-5 mt-1">
+                                <div class="col-6 position-relative">
+                                    <input type="text" class="form-control fs-12 p-2 rounded-2 shadow-none custom-input"
+                                        [value]="selectedStaff.first_name" readonly />
+                                    <label class="custom-label position-absolute bg-white ms-2 fs-12 text-muted">
+                                        First Name
+                                    </label>
+                                </div>
+                                <div class="col-6 position-relative">
+                                    <input type="text" class="form-control fs-12 p-2 rounded-2 shadow-none custom-input"
+                                        [value]="selectedStaff.last_name" readonly />
+                                    <label class="custom-label position-absolute ms-2 fs-12 bg-white text-muted">
+                                        Last Name
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="row mb-5">
+                                <div class="col-6 position-relative">
+                                    <input type="text" class="form-control fs-12 p-2 custom-input rounded-2 shadow-none"
+                                        [value]="roleName" readonly />
+                                    <label class="custom-label position-absolute ms-2 fs-12 bg-white text-muted">
+                                        Role
+                                    </label>
+                                </div>
+                                <div class="col-6 position-relative">
+                                    <input type="email" class="form-control fs-12 p-2 custom-input rounded-2 shadow-none"
+                                        [value]="selectedStaff.email" readonly />
+                                    <label class="custom-label position-absolute ms-2 fs-12 bg-white text-muted">
+                                        Email Address
+                                    </label>
+                                </div>
+                            </div>
+                            <div>
+                                <button class="btn btn-sm btn-primary rounded-2 float-end fs-13 px-3"
+                                    data-bs-dismiss="modal">
+                                    Cancel
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>

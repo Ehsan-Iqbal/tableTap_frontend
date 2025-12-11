@@ -1,0 +1,10 @@
+<svg width="400" height="402" viewBox="0 0 400 402" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect y="2" width="8" height="74" rx="3" fill="#D24545"/>
+<rect y="8" width="8" height="74" rx="3" transform="rotate(-90 0 8)" fill="#D24545"/>
+<rect width="8" height="74" rx="3" transform="matrix(1 0 0 -1 0 400)" fill="#D24545"/>
+<rect width="8" height="74" rx="3" transform="matrix(0 1 1 0 0 394)" fill="#D24545"/>
+<rect width="8" height="74" rx="3" transform="matrix(-1 0 0 1 400 2)" fill="#D24545"/>
+<rect width="8" height="74" rx="3" transform="matrix(0 -1 -1 0 400 8)" fill="#D24545"/>
+<rect x="400" y="400" width="8" height="74" rx="3" transform="rotate(180 400 400)" fill="#D24545"/>
+<rect x="400" y="394" width="8" height="74" rx="3" transform="rotate(90 400 394)" fill="#D24545"/>
+</svg>
